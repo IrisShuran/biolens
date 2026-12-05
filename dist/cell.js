@@ -4,27 +4,38 @@ import {createCellModel} from './cell-model.js';
 const $=id=>document.getElementById(id),byId=Object.fromEntries(organelles.map(o=>[o.id,o]));
 let renderer,scene,camera,root,selected='nucleus',tour=-1,tourStart=0,tourPlaying=false,lastFrame=0,ready=false,needsRender=true,framePending=false,viewportVisible=true;
 let azimuth=.65,elevation=.73,distance=12.6;const groups={},markers={},meshes=[],labelNodes={},ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let cargo;
+let selectionVisuals={};
 const vec=p=>new THREE.Vector3(...p);
 function mark(id,p){markers[id]=vec(p);const b=document.createElement('span');b.className='cell-label';b.textContent=byId[id].name;labelNodes[id]=b;$('cellLabels').append(b)}
 function build(){
  const model=createCellModel();root=model.root;scene.add(root);
  Object.assign(groups,model.groups);meshes.push(...model.meshes);
+ selectionVisuals=model.selectionVisuals;
  for(const [id,point] of Object.entries(model.markers))mark(id,point);
  cargo=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:'#fff7b3',emissive:'#9b8951',emissiveIntensity:.5}));
  root.add(cargo);cargo.visible=false;
+ const key=document.createElement('div');key.id='cellFilamentKey';key.className='cell-selection-key';key.hidden=true;
+ for(const [text,color] of [['微管','#c9ad7c'],['肌动蛋白微丝','#76c7b1'],['中间丝','#94b6cb']]){const item=document.createElement('span'),swatch=document.createElement('i'),label=document.createElement('span');swatch.style.background=color;label.textContent=text;item.append(swatch,label);key.append(item)}
+ $('cellViewport').append(key);
+ const hint=document.createElement('div');hint.id='cellCytosolKey';hint.className='cell-selection-key';hint.hidden=true;hint.textContent='青色点为选中提示；胞质溶胶没有独立包膜。';$('cellViewport').append(hint);
 }
 function scheduleFrame(){if(!framePending&&ready&&!document.hidden&&!$('cellMain').hidden&&viewportVisible){framePending=true;requestAnimationFrame(animate)}}
 function invalidate(){needsRender=true;scheduleFrame()}
 function cameraPosition(){const fittedDistance=distance*Math.max(1,1.1/camera.aspect);camera.position.set(fittedDistance*Math.cos(elevation)*Math.sin(azimuth),fittedDistance*Math.sin(elevation),fittedDistance*Math.cos(elevation)*Math.cos(azimuth));camera.lookAt(0,0,0);invalidate()}
 function updateEmphasis(){
  const isolated=$('cellIsolate').checked;
+ if(selectionVisuals.cytosol)selectionVisuals.cytosol.visible=selected==='cytosol';
+ if($('cellFilamentKey'))$('cellFilamentKey').hidden=selected!=='cytoskeleton';
+ if($('cellCytosolKey'))$('cellCytosolKey').hidden=selected!=='cytosol';
  for(const mesh of meshes){
    const active=mesh.userData.organelle===selected||mesh.userData.associatedWith===selected,base=mesh.material.userData.baseOpacity;
    mesh.material.opacity=isolated?(active?(mesh.userData.role==='context-shell'?Math.max(base,.28):base):Math.min(base,.045)):base;
+   if(active&&selected==='cytosol'&&mesh.userData.role==='context-shell')mesh.material.opacity=base;
+   if(active&&selected==='cytoskeleton'&&mesh.userData.filamentType)mesh.material.opacity=Math.max(mesh.material.opacity,.82);
    const transparent=mesh.material.opacity<1;
    if(mesh.material.transparent!==transparent){mesh.material.transparent=transparent;mesh.material.needsUpdate=true}
    mesh.material.depthWrite=mesh.material.opacity>=1;
-   mesh.material.emissive.copy(mesh.material.userData.glow);mesh.material.emissiveIntensity=active?.16:0;
+   mesh.material.emissive.copy(mesh.material.userData.glow);mesh.material.emissiveIntensity=active&&selected!=='cytosol'?.16:0;
  }
  invalidate();
 }

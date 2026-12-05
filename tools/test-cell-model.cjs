@@ -38,5 +38,18 @@ const {pathToFileURL}=require('node:url');
   assert.equal(ribosomeBatches.length,4,'Attached and free ribosome subunits should batch separately');
   assert.equal(ribosomeBatches.filter(mesh=>mesh.userData.associatedWith==='rer').length,2,'RER context must retain attached ribosomes');
   assert(model.groups.nucleolus.children.every(mesh=>mesh.userData.associatedWith==='nucleus'),'Nuclear context must retain the nucleolus');
+  const filaments=model.meshes.filter(mesh=>mesh.userData.filamentType),byType=Object.fromEntries(filaments.map(mesh=>[mesh.userData.filamentType,mesh]));
+  assert.deepEqual(new Set(Object.keys(byType)),new Set(['microtubule','actin','intermediate']),'Filament systems must be distinguishable');
+  assert(byType.actin.userData.filamentRadius<byType.intermediate.userData.filamentRadius&&byType.intermediate.userData.filamentRadius<byType.microtubule.userData.filamentRadius,'Relative filament thickness order changed');
+  const intermediate=byType.intermediate.geometry.attributes.position;
+  for(let i=0;i<intermediate.count;i++)assert(((intermediate.getX(i)+.85)/1.23)**2+((intermediate.getY(i)-.25)/1.06)**2+((intermediate.getZ(i)+.35)/1.13)**2>1,'Intermediate filament geometry enters the nucleus');
+  const guide=model.selectionVisuals.cytosol;
+  assert(guide.isPoints&&!guide.visible&&!model.meshes.includes(guide),'Cytosol selection should be a hidden UI guide, not a membrane');
+  assert(guide.geometry.attributes.position.count>=80,'Cytosol needs a visible volume cue');
+  for(let i=0;i<guide.geometry.attributes.position.count;i++){
+    point.fromBufferAttribute(guide.geometry.attributes.position,i);
+    assert((point.x/4.6)**2+(point.y/2.82)**2+(point.z/3.82)**2<.8,'Cytosol guide lies outside the indicated region');
+    assert(((point.x+.85)/1.23)**2+((point.y-.25)/1.06)**2+((point.z+.35)/1.13)**2>1,'Cytosol guide enters the nucleus');
+  }
   console.log(JSON.stringify({passed:true,components:expected.size,meshes:model.meshes.length,triangles,maxExtent:+maxExtent.toFixed(3)}));
 })().catch(error=>{console.error(error);process.exitCode=1});

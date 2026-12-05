@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import {organelles} from './cell-data.js';
 import {createCisternaGeometry,cisternaPoint,createMitochondrionGeometry,createOrganicShellGeometry,organicShellPoint} from './cell-geometry.js';
+import {createSmoothERGraph,createFusedTubuleGeometry,createCytoskeletonPaths,createCentrioleGeometry,createFilamentBundleGeometry} from './cell-networks.js';
 
 // All dimensions, counts, cutaways and colours are illustrative, not measurements.
 // https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells
@@ -10,7 +11,7 @@ const palette=Object.fromEntries(organelles.map(o=>[o.id,o.color]));
 const V=point=>new THREE.Vector3(...point);
 
 export function createCellModel(){
-  const root=new THREE.Group(),groups={},meshes=[],markers={};
+  const root=new THREE.Group(),groups={},meshes=[],markers={},selectionVisuals={};
   const makeGroup=(id,position=[0,0,0],parent=root)=>{
     const group=new THREE.Group();group.userData.organelle=id;group.position.set(...position);parent.add(group);
     if(!groups[id])groups[id]=group;return group;
@@ -110,18 +111,11 @@ export function createCellModel(){
   // Smooth ER is an anastomosing tubular network, continuous with the RER.
   const ser=makeGroup('ser');
   const erJunction=cisternaPoint({...erLayers[1],warp:.075,thickness:.11},.17,.92,0);
-  const A=[erJunction[0]+erCenter[0],erJunction[1]+erLayers[1].y,erJunction[2]+erCenter[2]],B=[-2.85,-.48,1.0],C=[-3.20,-.60,1.60],D=[-2.77,-.47,2.10],E=[-2.10,-.53,1.80],F=[-1.85,-.32,1.10];
-  [
-    [A,[-2.46,-.30,.81],B],
-    [B,[-3.15,-.47,1.22],C,[-3.09,-.58,1.96],D],
-    [A,F,[-1.82,-.45,1.48],E,D],
-    [B,[-2.58,-.15,1.30],[-2.33,-.27,1.65],E],
-    [C,[-3.48,-.38,1.16],[-3.24,-.20,.88],B],
-    [E,[-1.94,-.70,2.18],[-2.44,-.68,2.30],D],
-    [F,[-2.14,-.04,1.05],[-2.60,-.04,1.25],B],
-    [D,[-3.0,-.24,1.7],[-2.9,-.30,1.3],B],
-  ].forEach((points,i)=>tube(ser,points,i%2?.043:.052,palette.ser));
-  mark('ser',[-2.85,-.10,1.70]);
+  const erAnchor=[erJunction[0]+erCenter[0],erJunction[1]+erLayers[1].y,erJunction[2]+erCenter[2]];
+  const smoothGraph=createSmoothERGraph(erAnchor);
+  const serSurface=add(ser,createFusedTubuleGeometry(smoothGraph),palette.ser);
+  serSurface.userData.network=smoothGraph;
+  mark('ser',[-2.80,.25,1.70]);
 
   // Instanced two-subunit silhouettes avoid both bead rows and excessive draw calls.
   const freeRibosomes=[[-.6,-1.0,1.72],[.1,-.62,1.4],[.5,-1.1,.6],[1.1,-.7,-1.5],[-1.5,-.88,2.5],[2.9,-.85,1.05],[-2.0,-1.2,-1.5],[.55,-.55,-2.0],[-.85,-1.0,-2.3],[2.2,-1.1,-.2]];
@@ -180,20 +174,38 @@ export function createCellModel(){
   tube(vesicle,[[2.40,.01,-.33],[2.50,.05,-.36],[2.62,.10,-.38]],.042,'#d6bf85',.75).userData.associatedWith='golgi';
   mark('vesicle',[3.38,.34,.78]);
 
-  // Coarse transport tracks and a finer cortical mesh replace the radial star.
+  // Three distinct filament systems in a common interphase animal-cell layout.
   const cytoskeleton=makeGroup('cytoskeleton');
-  [
-    [[-.40,-1.15,-.90],[.72,-1.52,.13],[2.15,-1.18,1.14],[3.30,-.85,1.36]],
-    [[.10,-1.0,-.50],[-.85,-1.58,.50],[-2.0,-1.48,1.75],[-2.9,-1.08,2.04]],
-    [[.65,-1.0,-.25],[.78,-1.47,-1.24],[1.91,-1.02,-2.13],[2.64,-.58,-2.13]],
-    [[-2.1,-1.50,-.70],[-1.60,-1.78,.3],[-.35,-1.95,1.8],[.80,-1.77,2.7]],
-  ].forEach((points,i)=>tube(cytoskeleton,points,i===3?.012:.019,i===3?'#76aaa9':'#8daebf',.28));
-  for(let sector=0;sector<4;sector++){
-    const points=[];
-    for(let i=0;i<=24;i++)points.push(organicShellPoint([4.37,2.64,3.61],1.96+.08*Math.sin(i*.15),sector*1.57+i/24*1.25,.035));
-    tube(cytoskeleton,points,.012,'#76b4a4',.40);
+  const paths=createCytoskeletonPaths();
+  for(const [type,list,radius,color] of [['microtubule',paths.microtubules,.026,'#c9ad7c'],['actin',paths.actin,.009,'#76c7b1'],['intermediate',paths.intermediate,.012,'#94b6cb']]){
+    const mesh=add(cytoskeleton,createFilamentBundleGeometry(list,radius),color,[0,0,0],[1,1,1],type==='actin'?.26:.31);
+    mesh.userData.filamentType=type;mesh.userData.filamentRadius=radius;
+  }
+  for(let i=0;i<2;i++){
+    const barrel=add(cytoskeleton,createCentrioleGeometry(),'#c9ad7c',[paths.origin[0]+(i?.13:-.10),paths.origin[1],paths.origin[2]], [1,1,1],.70);
+    if(i)barrel.rotation.x=Math.PI/2;
+    barrel.userData.subpart='microtubule-organizing-region';
   }
   mark('cytoskeleton',[-1.3,-1.5,1.9]);
   root.updateMatrixWorld(true);
-  return {root,groups,meshes,markers};
+  // UI-only volume samples. Exclusion boxes keep the guides out of membrane-bound
+  // organelles; the dots are not molecule counts and form no enclosing boundary.
+  const excluded=meshes.filter(mesh=>!['membrane','cytosol','cytoskeleton','ribosome'].includes(mesh.userData.organelle)).map(mesh=>new THREE.Box3().setFromObject(mesh).expandByScalar(.045));
+  const halton=(value,base)=>{let fraction=1,result=0;while(value){fraction/=base;result+=fraction*(value%base);value=Math.floor(value/base);}return result;};
+  const guides=[];
+  for(let i=1;i<6000&&guides.length<330;i++){
+    const point=new THREE.Vector3((halton(i,2)-.5)*8.4,-2.3+halton(i,3)*3.1,(halton(i,5)-.5)*6.8);
+    if((point.x/4.6)**2+(point.y/2.82)**2+(point.z/3.82)**2>.78||excluded.some(box=>box.containsPoint(point)))continue;
+    guides.push(...point.toArray());
+  }
+  const guideGeometry=new THREE.BufferGeometry();guideGeometry.setAttribute('position',new THREE.Float32BufferAttribute(guides,3));
+  const pixels=new Uint8Array(16*16*4);
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+    const index=(y*16+x)*4,r=Math.hypot((x-7.5)/7.5,(y-7.5)/7.5);
+    pixels[index]=pixels[index+1]=pixels[index+2]=255;pixels[index+3]=Math.round(255*Math.max(0,Math.min(1,(1-r)*2)));
+  }
+  const pointMap=new THREE.DataTexture(pixels,16,16);pointMap.minFilter=pointMap.magFilter=THREE.LinearFilter;pointMap.needsUpdate=true;
+  const guide=new THREE.Points(guideGeometry,new THREE.PointsMaterial({color:'#91e1ca',map:pointMap,size:.16,sizeAttenuation:true,transparent:true,opacity:.95,alphaTest:.01,depthWrite:false,toneMapped:false}));
+  guide.visible=false;guide.userData.role='selection-guide';root.add(guide);selectionVisuals.cytosol=guide;
+  return {root,groups,meshes,markers,selectionVisuals};
 }
