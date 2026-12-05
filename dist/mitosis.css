@@ -98,6 +98,7 @@ a{color:#146a83}
 .mitosis-choices label.wrong{border-color:#ce9b8b;background:#fff1eb}
 .mitosis-choices label.wrong .mitosis-option-key{border-color:#ce9b8b;color:#a2523a}
 .mitosis-choices label:has(input:checked){border-color:#2a9d8f;background:#eef9f6}
+.mitosis-choices label.wrong:has(input:checked){border-color:#ce9b8b;background:#fff1eb}
 #mitosisQuizSubmit,#mitosisQuizRetry{margin-top:14px;min-height:44px;padding:10px 16px;font-size:16px;font-weight:600;color:#fff;background:#1f7a6d;border:1px solid #2a9d8f;border-radius:9px}
 #mitosisQuizSubmit:hover,#mitosisQuizRetry:hover{background:#268b7d}
 #mitosisQuizSubmit:disabled{opacity:.5;cursor:default}

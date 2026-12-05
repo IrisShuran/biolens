@@ -31,15 +31,13 @@ body:has(#cellMain:not([hidden])){
 }
 #cellMain .cell-detail{background:transparent}
 #cellMain .org-group button,
-#cellMain .cell-tour-steps button,
-#cellMain .cell-quiz button{
+#cellMain .cell-tour-steps button{
   background:rgba(255,255,255,.56);
   border:1px solid rgba(23,45,66,.18);
   transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s,box-shadow .2s;
 }
 @media(hover:hover) and (pointer:fine){
   #cellMain .org-group button:hover,
-  #cellMain .cell-quiz button:hover,
   #cellMain .cell-tour-steps button:not([aria-pressed=true]):hover{
     transform:translateY(-2px);
     background:rgba(255,255,255,.96);
@@ -48,7 +46,6 @@ body:has(#cellMain:not([hidden])){
   }
 }
 #cellMain .org-group button:active,
-#cellMain .cell-quiz button:active,
 #cellMain .cell-tour-steps button:active{transform:translateY(0) scale(.99)}
 #cellMain .cell-tour-steps button[aria-pressed=true]{
   background:#183e50;color:#fff;border-color:#183e50;
@@ -56,10 +53,8 @@ body:has(#cellMain:not([hidden])){
 }
 @media(prefers-reduced-motion:reduce){
   #cellMain .org-group button,
-  #cellMain .cell-tour-steps button,
-  #cellMain .cell-quiz button{transition:none}
+  #cellMain .cell-tour-steps button{transition:none}
   #cellMain .org-group button:hover,
-  #cellMain .cell-quiz button:hover,
   #cellMain .cell-tour-steps button:hover{transform:none}
 }
 
@@ -94,7 +89,6 @@ body:has(#cellMain:not([hidden])){
   #cellMain .cell-footer a:hover{color:#0b705e;text-decoration-thickness:2px;text-underline-offset:3px}
 }
 
-#cellMain .cell-quiz button:not(:disabled):hover,
 #cellMain .cell-tour-steps button:not([aria-pressed=true]):hover{border-color:#53B9AB}
 
 @media(prefers-reduced-motion:reduce){
