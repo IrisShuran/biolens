@@ -97,3 +97,10 @@ body:has(#cellMain:not([hidden])){
   #cellMain .cell-primary:hover,#cellMain .cell-stage button:hover,#cellMain .cell-tour-actions button:hover,
   #cellMain .course-links a:hover{transform:none}
 }
+
+/* Persistent selection must remain visible independently of hover. */
+#cellMain .org-group button[aria-pressed=true]{background:rgba(220,246,237,.96);border-color:#26997f;color:#0b6554;box-shadow:inset 3px 0 #26997f}
+.cell-selection-key{position:absolute;left:22px;bottom:12px;max-width:calc(100% - 44px);display:flex;flex-wrap:wrap;gap:6px 14px;padding:7px 10px;border:1px solid #52796e;border-radius:7px;background:rgba(14,33,45,.92);color:#cce9df;font-size:12px;line-height:1.5;pointer-events:none}
+.cell-selection-key[hidden]{display:none}
+.cell-selection-key>span{display:inline-flex;align-items:center;gap:6px}
+.cell-selection-key i{width:13px;height:3px;border-radius:2px;flex:none}

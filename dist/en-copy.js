@@ -1236,5 +1236,14 @@ window.BioEnglish = {
   "解旋酶在前方分离两条链，但解旋会让复制叉前方的 DNA 越缠越紧；拓扑异构酶释放这种超螺旋张力，复制叉才能继续推进。": "Helicase separates the two strands, but unwinding leaves the DNA ahead of the fork increasingly overwound; topoisomerase relieves that supercoiling so the fork can keep moving.",
   "新链只能沿 ": "New DNA can only extend in the ",
   " 延伸。": " direction.",
-  "本页模型只演示其中一部分：没有画出拓扑异构酶、单链结合蛋白等辅助蛋白。CED 6.2 的排除说明明确保留 DNA 聚合酶、连接酶、RNA 聚合酶、解旋酶和拓扑异构酶的名称要求；上方七条要点不等于全部考试范围。": "This model illustrates only part of the topic; topoisomerase, single-strand binding proteins, and other accessory proteins are not drawn. The CED 6.2 exclusion statement explicitly retains the names DNA polymerase, ligase, RNA polymerase, helicase, and topoisomerase. The seven points above are not a complete statement of exam scope."
+  "本页模型只演示其中一部分：没有画出拓扑异构酶、单链结合蛋白等辅助蛋白。CED 6.2 的排除说明明确保留 DNA 聚合酶、连接酶、RNA 聚合酶、解旋酶和拓扑异构酶的名称要求；上方七条要点不等于全部考试范围。": "This model illustrates only part of the topic; topoisomerase, single-strand binding proteins, and other accessory proteins are not drawn. The CED 6.2 exclusion statement explicitly retains the names DNA polymerase, ligase, RNA polymerase, helicase, and topoisomerase. The seven points above are not a complete statement of exam scope.",
+  "以相互连通的小管为主，局部形成三向连接和不规则多边形网孔；表面不附着核糖体。": "Predominantly interconnected membrane tubules, with local three-way junctions and irregular polygonal spaces; no ribosomes are attached to their surface.",
+  "“光面”描述没有附着核糖体，不代表没有膜。本图只示意一小段连续网络；形态随细胞类型与状态而异。": "Smooth refers to the absence of attached ribosomes, not to the absence of a membrane. This model shows only a small part of a continuous network; its organisation varies with cell type and state.",
+  "由微管、肌动蛋白微丝和中间丝等构成。图中分别以较粗的管状轨道、近膜细网和核周支撑纤维示意。": "Composed of microtubules, actin filaments and intermediate filaments. Here they are illustrated as thicker tubular tracks, a fine cortical mesh and supporting fibres around the nucleus.",
+  "骨架会持续重塑。本图采用常见动物细胞间期的核旁微管组织方式，并非所有细胞都如此；粗细、数量与颜色仅用于辨认。": "The cytoskeleton is continually remodelled. This illustration uses a common perinuclear microtubule organisation in interphase animal cells; it is not universal. Thickness, counts and colours aid identification only.",
+  "胞质包括胞质溶胶和其中的结构；胞质溶胶本身不是膜性细胞器。青色点只标示选中区域，不代表真实分子数量。": "Cytoplasm includes the cytosol and the structures within it; cytosol is not a membrane-bound organelle. Cyan dots only mark the selected region and do not represent molecule counts.",
+  "微管": "Microtubules",
+  "肌动蛋白微丝": "Actin filaments",
+  "中间丝": "Intermediate filaments",
+  "青色点为选中提示；胞质溶胶没有独立包膜。": "Cyan dots mark the selection; cytosol has no enclosing membrane."
 };
