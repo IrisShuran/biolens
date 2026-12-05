@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="#98c5c2" fill-rule="evenodd">
+  <!-- Decorative ATP lettering drawn as paths, independent of installed fonts. -->
+  <path d="M24 142L53 62H72L101 142H82L76 124H48L42 142ZM54 108H70L62 83Z"/>
+  <path d="M90 62H153V78H130V142H112V78H90Z"/>
+  <path d="M162 62H188C209 62 221 72 221 89C221 107 209 117 188 117H180V142H162ZM180 78V101H187C197 101 203 98 203 90C203 82 197 78 187 78Z"/>
+</svg>

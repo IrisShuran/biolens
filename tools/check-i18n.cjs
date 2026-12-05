@@ -47,10 +47,13 @@ function check(name, pass) { results.push({name,pass:!!pass}); if(!pass) throw E
       check(`Home English ${width}: no horizontal overflow`,await b.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
       await b.screenshot(path.join(out,`home-en-${width}.png`));
     }
-    await b.evaluate("document.getElementById('worldCell').click();document.getElementById('worldHome').click()");
+    await b.evaluate("document.querySelector('.home-primary').click()");
+    await b.waitFor("!document.getElementById('cellMain').hidden && document.querySelectorAll('[data-org]').length===13");
+    await b.evaluate("document.getElementById('worldHome').click()");
+    await b.waitFor("!document.getElementById('homeMain').hidden");
     check('world navigation retains query',await b.evaluate("location.search==='?lang=en' && !document.getElementById('homeMain').hidden"));
     await b.evaluate("document.querySelector('[data-language=zh]').click()");
-    check('home restores Chinese',await b.evaluate("document.getElementById('homeTitle').innerText.includes('从一座细胞出发')"));
+    check('home restores Chinese',await b.evaluate("document.getElementById('homeTitle').innerText.includes('从细胞开始')"));
     check('no runtime exceptions',b.pageErrors.length===0);
   } finally {
     fs.writeFileSync(path.join(out,'checks.json'),JSON.stringify({results,errors:b?.pageErrors||[]},null,2));

@@ -12,7 +12,9 @@ An interactive, bilingual learning site for exploring cell structures, membrane 
 
 Switch languages from the page header without resetting your simulation progress. English links use `?lang=en`, and internal navigation preserves your language choice. The surrounding structure-viewer interface is bilingual; the bundled Mol* toolbar uses English.
 
-The live version includes serif English typography, a moving navigation indicator on single-row menus, transitions between learning units, and fades between pages. Narrow layouts keep navigation readable, while reduced-motion mode removes unit movement and page-transition overlays.
+The interface uses serif headings, a moving navigation indicator on single-row menus, transitions between learning units, and fades between pages. Narrow layouts keep navigation readable, while reduced-motion mode removes unit movement and page-transition overlays.
+
+The home page follows five scenes: the cell, membranes, DNA, energy, and division. Scrolling stays under the browser’s control. The learning map offers seven lesson shortcuts and four themed routes. In-scene loops pause offscreen and respect reduced-motion preferences.
 
 ## Start with a question
 

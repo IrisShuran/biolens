@@ -40,6 +40,12 @@ body:has(.passive-model-card){
 }
 /* The DNA lesson explanation is a glass card too; keep its corners visible. */
 .lesson-copy{border-radius:16px;padding:18px}
+/* The lower rule/enzyme card is a separate .concept, not a .lesson-copy. */
+#dnaMain .below>.concept{
+  min-width:0;
+  border-radius:16px;
+  padding:clamp(18px,2.2vw,26px);
+}
 :is(.mito-detail,.atp-detail){background:transparent}
 
 /* 3. 交互：过渡先统一挂上，再按类给效果 */

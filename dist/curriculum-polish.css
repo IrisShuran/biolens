@@ -1,0 +1,141 @@
+/* Standalone learning map: the same ink, mint and warm highlights as the home page. */
+.learning-map-page{
+  --map-width:1160px;--map-line:#2a424d;--map-ink:#e6eff1;--map-muted:#adbec5;--map-mint:#91d7c4;
+  --map-ease:cubic-bezier(.22,.72,.22,1);--map-anchor:100px;
+  margin:0;background:radial-gradient(ellipse at 90% 6%,rgba(41,91,93,.2),transparent 36%),#0c1924;
+  color:var(--map-ink);font:15px/1.7 "Segoe UI Variable Text","Segoe UI",Inter,"Microsoft YaHei","PingFang SC",sans-serif
+}
+.learning-map-page a{color:#b4e5d5}
+.learning-map-page a:focus-visible,.learning-map-page button:focus-visible,.learning-map-page summary:focus-visible{outline:2px solid #d9b879;outline-offset:4px}
+.learning-map-page .map-skip{position:fixed;z-index:200;top:8px;left:18px;min-height:44px;padding:10px 16px;border-radius:8px;background:#91d7c4;color:#102d30;transform:translateY(-180%);opacity:0;text-decoration:none;transition:transform .18s,opacity .18s}
+.learning-map-page .map-skip:focus{transform:translateY(0);opacity:1}
+.learning-map-page .bio-shell{
+  position:sticky;top:0;z-index:80;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;
+  min-height:76px;padding:12px max(24px,calc((100% - 1160px)/2));background:#0b1926;border-bottom:1px solid var(--map-line);color:var(--map-ink);font-family:inherit
+}
+.learning-map-page .bio-shell-brand{gap:10px;min-width:0;color:#e2eeef;font-size:24px;letter-spacing:-.035em}
+.learning-map-page .bio-shell-mark{width:35px;height:37px;flex:none;border-radius:11px;background:#214753;color:#9de9d2;font-size:28px}
+.learning-map-page .bio-shell-tagline{color:#a5b9bf;font:12px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;white-space:nowrap}
+.learning-map-page .bio-shell-actions{display:flex;align-items:center;gap:6px;width:auto;justify-self:center;font-family:inherit}
+.learning-map-page .bio-shell-actions a{justify-content:center;min-height:44px;padding:9px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b5c8cc;font-size:13px;font-weight:600;line-height:1.4;font-family:inherit;text-decoration:none;transition:transform .2s,opacity .2s}
+.learning-map-page .bio-shell-actions a[aria-current="page"]{background:#244a4e;border-color:#416967;color:#e4fff6}
+.learning-map-page .bio-shell-actions a:hover{transform:translateY(-1px);color:#e4fff6}
+.learning-map-page .bio-language{justify-self:end;display:flex;flex-wrap:nowrap;width:auto;gap:4px;padding:3px;border:1px solid var(--map-line);border-radius:999px;background:#112735}
+.learning-map-page .bio-language button{min-height:44px;padding:7px 11px;border:0;border-radius:999px;background:transparent;color:#b5c8cc;font:12px/1.4 inherit;font-family:inherit}
+.learning-map-page .bio-language button[aria-pressed="true"]{background:#305e5c;color:#effaf6}
+.learning-map-page .bio-trail{min-height:42px;padding:4px max(24px,calc((100% - 1160px)/2));gap:9px;border-bottom:1px solid #243b46;background:transparent;color:#8fa6ae;font:12px/1.5 inherit;font-family:inherit}
+.learning-map-page .bio-trail a{min-height:44px;color:#a9c7c6;text-decoration:none}
+.learning-map-page .bio-trail [aria-current="page"]{color:#dcebea;font-weight:600}
+.learning-map-page main{width:min(1160px,calc(100% - 48px));max-width:1160px;margin-inline:auto;padding:0}
+.learning-map-page main:focus{outline:none}
+.learning-map-page main>section{margin:0}
+.learning-map-page [id]{scroll-margin-top:var(--map-anchor)}
+.learning-map-page .eyebrow{margin:0;color:var(--map-mint);font-size:10px;font-weight:650;line-height:1.5;letter-spacing:.12em}
+.learning-map-page p{color:var(--map-muted);line-height:1.8}
+.learning-map-page .map-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:center;gap:48px;max-width:none;padding:40px 0 36px}
+.learning-map-page .map-intro-copy{min-width:0}
+.learning-map-page .map-intro h1{max-width:none;margin:15px 0 16px;color:#edf4f5;font-size:clamp(34px,3.6vw,48px);font-weight:600;line-height:1.18;letter-spacing:-.025em;text-wrap:initial}
+.learning-map-page .map-intro h1 span{display:block;white-space:nowrap}
+.learning-map-page .map-intro h1 span+span{margin-top:4px;color:#9edbc8}
+html[lang="en"] .learning-map-page .map-intro h1{font-size:clamp(32px,3.4vw,44px)}
+html[lang="en"] .learning-map-page .map-intro h1 span{white-space:normal;word-break:normal;overflow-wrap:normal}
+.learning-map-page .map-intro-lead{max-width:49ch;margin:0;font-size:15px;line-height:1.85}
+.learning-map-page .map-intro-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+.learning-map-page .primary,.learning-map-page .map-secondary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:46px;padding:10px 16px;border:1px solid #8be3c8;border-radius:9px;background:#8be3c8;color:#102d30;font-size:13px;font-weight:650;line-height:1.5;text-decoration:none;filter:none;transition:transform .2s,opacity .2s}
+.learning-map-page .map-secondary{border-color:#42616b;background:transparent;color:#cce3e2}
+.learning-map-page .primary:hover,.learning-map-page .map-secondary:hover{transform:translateY(-2px);filter:none}
+.learning-map-page .map-quick{min-width:0;padding:22px 24px;border:1px solid #345360;border-radius:16px;background:rgba(19,43,58,.8)}
+.learning-map-page .map-quick h2{margin:6px 0 12px;color:#e2eeef;font-size:21px;line-height:1.4}
+.learning-map-page .map-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.learning-map-page .map-quick-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:44px;padding:9px 0;border-bottom:1px solid #2e4d57;color:#c6e5dd;font-size:13px;line-height:1.5;text-decoration:none;transition:transform .2s,opacity .2s}
+.learning-map-page .map-quick-links a:first-child{grid-column:1/-1;color:#ddf5eb;font-weight:650}
+.learning-map-page .map-quick-links a:hover{transform:translateX(2px);color:#effff6}
+.learning-map-page .map-quick-links a>span:last-child{flex:none;color:#8bbcad;font-size:14px}
+.learning-map-page .map-section{padding:28px 0 38px;border-top:1px solid var(--map-line)}
+.learning-map-page .map-section-head{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:23px}
+.learning-map-page .map-section-head h2{margin:6px 0 0;color:#e6eff1;font-size:29px;line-height:1.3;letter-spacing:-.02em}
+.learning-map-page .map-lead{max-width:47ch;margin:0;color:#a7bec4;font-size:14px;line-height:1.7}
+.learning-map-page .map-tree{display:block}
+.learning-map-page .map-root{position:static;display:grid;grid-template-columns:165px minmax(0,1fr) auto;align-items:center;gap:24px;padding:20px 24px;border:1px solid #426b6a;border-radius:14px;background:#16363e}
+.learning-map-page .map-root h3{margin:4px 0 0;color:#d4f0e5;font-size:22px;line-height:1.4}
+.learning-map-page .map-root>p{max-width:58ch;margin:0;font-size:14px;line-height:1.75}
+.learning-map-page .map-root-link{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:9px 12px;border:1px solid #527d74;border-radius:8px;color:#d8f4e9;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s,opacity .2s}
+.learning-map-page .map-root-link:hover{transform:translateX(2px)}
+.learning-map-page .map-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.learning-map-page .map-branches-label{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0 0 -3px;color:#8eaaad;font-size:11px;letter-spacing:.04em}
+.learning-map-page .map-branches-label::before{content:"";width:22px;height:1px;background:#557b79}
+.learning-map-page .map-branch{position:relative;min-width:0;padding:23px 24px;border:1px solid #345360;border-radius:14px;background:#112936}
+.learning-map-page .map-branch h3{margin:8px 0 5px;color:#e2f0ed;font-size:24px;line-height:1.4}
+.learning-map-page .map-branch h3 a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;color:inherit;text-decoration:none;transition:transform .2s,opacity .2s}
+.learning-map-page .map-branch h3 a>span{font-family:inherit;font-size:19px;color:#81bba9}
+.learning-map-page .map-branch>p:not(.planned){margin:0 0 16px;max-width:58ch;color:#adbec5;font-size:14px;line-height:1.75}
+.learning-map-page .map-branch ul{list-style:none;margin:10px 0 0;padding:0}
+.learning-map-page .map-branch li{margin:0;padding:0;border-top:1px solid #2c4955}
+.learning-map-page .map-lesson{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:62px;padding:12px 0;color:#c7e9df;text-decoration:none;transition:transform .2s,opacity .2s}
+.learning-map-page .map-lesson strong{display:block;color:#cdece2;font-size:14px;font-weight:600;line-height:1.6}
+.learning-map-page .map-lesson small{display:block;margin:2px 0 0;color:#9eb5bc;font-size:12px;line-height:1.6}
+.learning-map-page .map-lesson>span:last-child{flex:none;color:#8bbcad}
+.learning-map-page .map-lesson:hover,.learning-map-page .map-branch h3 a:hover{transform:translateX(2px)}
+.learning-map-page .map-branch .planned{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed #4d6266;color:#b1bcb6;font-size:12px;line-height:1.7}
+.learning-map-page .map-branch li.planned{margin-top:0}
+.learning-map-page .map-branch[data-route="energy"]>.eyebrow{color:#d9b879}
+.learning-map-page .connections{padding:30px 0;border-top:1px solid var(--map-line)}
+.learning-map-page .map-connection{margin:0 0 10px;border:1px solid #345360;border-radius:12px;background:#102532}
+.learning-map-page .map-connection[open]{background:#112936}
+.learning-map-page .map-connection summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px;padding:17px 21px;list-style:none;cursor:pointer}
+.learning-map-page .map-connection summary::-webkit-details-marker{display:none}
+.learning-map-page .map-connection summary h3{margin:0;color:#dbeae8;font-size:18px;line-height:1.5}
+.learning-map-page .map-disclosure{flex:none;width:22px;text-align:center;color:#92cbb8;font:24px/1 "Segoe UI",sans-serif;transition:transform .2s ease}
+.learning-map-page .map-connection[open] .map-disclosure{transform:rotate(45deg)}
+.learning-map-page .map-connection-body{max-width:84ch;padding:0 21px 20px}
+.learning-map-page .map-connection-body p{margin:0 0 12px;color:#adbec5;font-size:14px;line-height:1.85}
+.learning-map-page .map-connection-body a{display:inline-flex;align-items:center;min-height:44px;padding:7px 0;color:#b6dfd0;font-size:13px;text-underline-offset:5px}
+.learning-map-page .bio-related{gap:16px;margin:4px 0 26px;font-family:inherit}
+.learning-map-page .bio-related a,.learning-map-page .bio-related a:last-child{min-height:96px;padding:18px 22px;border:1px solid #345360;border-radius:12px;background:#112936;color:#dcebe7;transition:transform .2s,opacity .2s}
+.learning-map-page .bio-related a:hover{transform:translateY(-2px)}
+.learning-map-page .bio-related a::after{background:radial-gradient(320px circle at 50% 50%,rgba(109,218,186,.1),transparent 68%)}
+.learning-map-page .bio-related span{color:#92aeb4;font-size:10px}
+.learning-map-page .bio-related strong{font-size:16px}
+.learning-map-page footer{padding:20px 0 32px;border-top:1px solid var(--map-line);color:#8fa7af;font-size:12px;line-height:1.8}
+@media(max-width:1050px){.learning-map-page .bio-shell-tagline{display:none}}
+@media(max-width:960px){
+ .learning-map-page .map-intro{grid-template-columns:1fr;gap:24px;padding-top:32px}
+ .learning-map-page .map-intro h1{font-size:40px}
+ .learning-map-page .map-intro-lead{max-width:65ch}
+ .learning-map-page .map-quick{padding:18px 22px}
+ .learning-map-page .map-quick-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 18px}
+ .learning-map-page .map-quick-links a:first-child{grid-column:auto}
+}
+@media(max-width:720px){
+ .learning-map-page{--map-anchor:145px}
+ .learning-map-page .bio-shell{grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;padding:9px 18px}
+ .learning-map-page .bio-shell-brand{grid-column:1;grid-row:1;font-size:22px}
+ .learning-map-page .bio-language{grid-column:2;grid-row:1}
+ .learning-map-page .bio-language button{min-height:44px;padding-inline:9px;font-size:12px}
+ .learning-map-page .bio-shell-actions{grid-column:1/-1;grid-row:2;justify-self:stretch;width:100%}
+ .learning-map-page .bio-shell-actions a{flex:1;min-height:44px}
+ .learning-map-page .bio-trail{padding-inline:18px;min-height:38px}
+ .learning-map-page main{width:calc(100% - 36px)}
+ .learning-map-page .map-intro{padding:28px 0}
+ .learning-map-page .map-intro h1{font-size:clamp(30px,7vw,38px)}
+ html[lang="en"] .learning-map-page .map-intro h1{font-size:clamp(30px,6.6vw,36px)}
+ .learning-map-page .map-intro-lead{font-size:14px}
+ .learning-map-page .map-intro-actions{margin-top:19px}
+ .learning-map-page .map-quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px}
+ .learning-map-page .map-quick-links a:first-child{grid-column:1/-1}
+ .learning-map-page .map-section-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:20px}
+ .learning-map-page .map-section-head h2{font-size:27px}
+ .learning-map-page .map-section{padding-top:24px}
+ .learning-map-page .map-root{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;padding:19px 20px}
+ .learning-map-page .map-root>p{grid-column:1/-1;grid-row:2}
+ .learning-map-page .map-root-link{grid-column:2;grid-row:1;gap:10px;padding-inline:10px;font-size:12px}
+ .learning-map-page .map-branches{grid-template-columns:1fr;gap:13px}
+ .learning-map-page .map-branch{padding:21px 20px}
+ .learning-map-page .map-branch h3{font-size:23px}
+ .learning-map-page .map-connection summary{padding:16px 18px;gap:14px}
+ .learning-map-page .map-connection summary h3{font-size:17px}
+ .learning-map-page .map-connection-body{padding-inline:18px}
+ .learning-map-page .bio-related{grid-template-columns:1fr}
+}
+@media(max-width:390px){.learning-map-page .bio-shell-brand{font-size:20px}.learning-map-page .bio-shell-mark{width:30px;height:34px;font-size:25px}.learning-map-page .map-quick{padding-inline:18px}.learning-map-page .map-intro-actions{display:grid;grid-template-columns:1fr}.learning-map-page .map-intro-actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){.learning-map-page *{transition:none!important;animation:none!important}.learning-map-page a:hover{transform:none!important}}
