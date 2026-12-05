@@ -55,5 +55,12 @@ const path = require('node:path');
   const sac=createCisternaGeometry();sac.computeBoundingBox();
   const size=sac.boundingBox.getSize(sac.boundingBox.min.clone());
   assert(size.y<Math.min(size.x,size.z)*.1,'Cisternae should read as flattened sacs');
+  const sacEdges=new Map();
+  for(let i=0;i<sac.index.count;i+=3)for(let j=0;j<3;j++){
+    const a=sac.index.array[i+j],b=sac.index.array[i+(j+1)%3],key=Math.min(a,b)+':'+Math.max(a,b);
+    sacEdges.set(key,(sacEdges.get(key)||0)+1);
+  }
+  assert([...sacEdges.values()].every(count=>count===2),'ER sac has an open seam or non-manifold junction');
+  assert.equal(sac.attributes.position.count-sacEdges.size+sac.index.count/3,2,'ER sac must enclose one compartment');
   console.log('Passed: noncrossing folds, connected inner membrane, single cutaway boundary, shell containment, finite geometry and normals, flattened sacs and overview geometry budget.');
 })().catch(error=>{console.error(error);process.exitCode=1});

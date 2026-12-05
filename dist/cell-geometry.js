@@ -4,29 +4,73 @@ import * as THREE from './vendor/three.module.js';
 // Membrane relationships: https://www.ncbi.nlm.nih.gov/books/NBK9896/
 // Cisternae: https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins
 
-/** A closed, flattened curved sac, rather than a thick round tube. */
-export function createCisternaGeometry({
-  radius = 1.6, width = .45, start = .35, end = 3.85,
-  flatten = .86, thickness = .075, xSign = -1, warp = .025,
-} = {}) {
-  const shape = new THREE.Shape(), steps = 36;
-  const point = (angle, r) => [xSign * Math.sin(angle) * r, Math.cos(angle) * r * flatten];
-  for (let i = 0; i <= steps; i++) {
-    const p = point(start + (end - start) * i / steps, radius + width / 2);
-    if (i === 0) shape.moveTo(...p); else shape.lineTo(...p);
+const sacDefaults = {
+  radius: 1.6, width: .45, start: .35, end: 3.85,
+  flatten: .86, thickness: .09, xSign: -1, warp: .07, phase: 0,
+};
+
+/** Surface samples also anchor ribosomes on the cytoplasmic face of an ER sac. */
+export function cisternaPoint(options, u, v, side = 1) {
+  const o = {...sacDefaults, ...options}, a = o.start + (o.end - o.start) * u;
+  const endTaper = u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u) ** .30;
+  const width = o.width * endTaper * (1 + .10 * Math.sin(5 * Math.PI * u + o.phase));
+  const r = o.radius + v * width / 2 + .035 * Math.sin(a * 3 + o.phase);
+  const x = o.xSign * Math.sin(a) * r, z = Math.cos(a) * r * o.flatten;
+  const fold = o.warp * (Math.sin(a * 2.4 + o.phase) + .4 * v * v * Math.cos(a * 4) * endTaper);
+  const halfHeight = o.thickness / 2 * Math.sqrt(Math.max(0, 1 - v * v)) * endTaper;
+  return [x, fold + side * halfHeight, z];
+}
+
+/** One closed, softly folded sac: top and bottom share their boundary vertices. */
+export function createCisternaGeometry(options = {}) {
+  const columns = 40, rows = 10, positions = [], indices = [];
+  const top = [], bottom = [];
+  for (let i = 0; i <= columns; i++) {
+    top[i] = []; bottom[i] = [];
+    if(i===0||i===columns){
+      const cap=positions.length/3;positions.push(...cisternaPoint(options,i/columns,0,1));
+      top[i]=Array(rows+1).fill(cap);bottom[i]=Array(rows+1).fill(cap);continue;
+    }
+    for (let j = 0; j <= rows; j++) {
+      const u = i / columns, v = j / rows * 2 - 1;
+      top[i][j] = positions.length / 3; positions.push(...cisternaPoint(options, u, v, 1));
+      if (i === 0 || i === columns || j === 0 || j === rows) bottom[i][j] = top[i][j];
+      else {bottom[i][j] = positions.length / 3; positions.push(...cisternaPoint(options, u, v, -1));}
+    }
   }
-  for (let i = steps; i >= 0; i--) shape.lineTo(...point(start + (end - start) * i / steps, radius - width / 2));
-  shape.closePath();
-  const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth: thickness, bevelEnabled: true, bevelSize: .025,
-    bevelThickness: .025, bevelSegments: 2, steps: 1,
-  });
-  geometry.rotateX(Math.PI / 2);
-  geometry.translate(0, thickness / 2, 0);
-  const p = geometry.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + warp * Math.sin(p.getX(i) * 1.7) * Math.cos(p.getZ(i)));
+  for (let i = 0; i < columns; i++) for (let j = 0; j < rows; j++) {
+    const a=top[i][j], b=top[i+1][j], c=top[i][j+1], d=top[i+1][j+1];
+    const e=bottom[i][j], f=bottom[i+1][j], g=bottom[i][j+1], h=bottom[i+1][j+1];
+    for(const triangle of [[a,c,b],[c,d,b],[e,f,g],[g,f,h]])if(new Set(triangle).size===3)indices.push(...triangle);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setIndex(indices);
   geometry.computeVertexNormals();
   geometry.userData.form = 'flattened-membrane-sac';
+  return geometry;
+}
+
+export function organicShellPoint(radii, theta, phi, distortion = .025) {
+  const s = Math.sin(theta), lobes = 1 + distortion * Math.sin(3 * phi + .45) * s * s + distortion * .45 * Math.cos(5 * phi - theta) * s;
+  return [radii[0] * s * Math.cos(phi) * lobes, radii[1] * Math.cos(theta) * (1 + distortion * .4 * Math.sin(phi) * s), radii[2] * s * Math.sin(phi) * lobes];
+}
+
+/** Low-amplitude asymmetry; the clipped top is a teaching cutaway, not a cell opening. */
+export function createOrganicShellGeometry({radii=[1,1,1],cut=0,distortion=.025,widthSegments=36,heightSegments=24,holes=[]} = {}) {
+  const geometry = new THREE.SphereGeometry(1,widthSegments,heightSegments,0,Math.PI*2,cut,Math.PI-cut);
+  const p=geometry.attributes.position;
+  for(let i=0;i<p.count;i++)p.setXYZ(i,...organicShellPoint(radii,Math.acos(Math.max(-1,Math.min(1,p.getY(i)))),Math.atan2(p.getZ(i),p.getX(i)),distortion));
+  if(holes.length){
+    const old=geometry.index.array,indices=[];
+    for(let i=0;i<old.length;i+=3){
+      const ids=[old[i],old[i+1],old[i+2]];
+      const center=ids.reduce((sum,index)=>sum.add(new THREE.Vector3().fromBufferAttribute(p,index)),new THREE.Vector3()).multiplyScalar(1/3);
+      if(!holes.some(h=>center.distanceTo(new THREE.Vector3(...h.center))<h.radius))indices.push(...ids);
+    }
+    geometry.setIndex(indices);
+  }
+  geometry.computeVertexNormals();
   return geometry;
 }
 
