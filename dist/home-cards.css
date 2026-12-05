@@ -1,0 +1,118 @@
+/* Only the homepage learning routes and current course library.
+   Glow intensity controls: opacity values from 0 (off) to 1 (full strength). */
+#homeMain{
+  --home-card-halo:.22;
+  --home-card-halo-hover:.32;
+  --home-card-core-halo:.28;
+  --home-card-core-halo-hover:.4;
+  --home-card-pointer-glow:.85;
+  --home-card-hover-border:.85;
+  --home-card-art:.11;
+  --home-card-art-hover:.16;
+  --home-route-art:.08;
+  --home-route-art-hover:.12;
+  --home-card-depth:1;
+  --home-card-ease:cubic-bezier(.2,.8,.2,1);
+}
+
+#homeMain .home-glass-card{
+  --card-accent:145,215,196;
+  --card-halo:var(--home-card-halo);
+  --card-halo-hover:var(--home-card-halo-hover);
+  position:relative;isolation:isolate;overflow:visible;
+  background:linear-gradient(145deg,rgba(23,52,64,.82),rgba(16,41,54,.54) 72%);
+  border-color:#345360;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  transition:transform .32s var(--home-card-ease),opacity .32s ease;
+}
+#homeMain .home-glass-card[data-card-theme="gold"]{--card-accent:217,184,121}
+#homeMain .home-glass-card[data-card-theme="amber"]{--card-accent:199,155,78}
+
+/* Paint the soft corner once; interaction changes only its opacity. */
+#homeMain .home-glass-card::before{
+  content:"";display:block;position:absolute;inset:0;
+  width:auto;height:auto;z-index:0;border:0;border-radius:inherit;
+  background:radial-gradient(180px circle at 100% 0%,rgba(var(--card-accent),.9),rgba(var(--card-accent),.24) 38%,transparent 76%);
+  filter:none;pointer-events:none;opacity:var(--card-halo);
+  transition:opacity .32s ease;
+}
+#homeMain .home-glass-card>:not(.card-feedback-surface){position:relative;z-index:1}
+/* The old expanded shadow fades on its own layer, avoiding animated box-shadow. */
+#homeMain .home-glass-card>.card-depth-shadow{
+  position:absolute;inset:0;z-index:-1;display:block;pointer-events:none;
+  width:auto;height:auto;margin:0;padding:0;border:0;border-radius:inherit;
+  background:none;box-shadow:0 18px 42px rgba(0,9,18,.28);
+  opacity:0;transition:opacity .32s var(--home-card-ease)
+}
+#homeMain .home-glass-card.is-featured{
+  --card-halo:var(--home-card-core-halo);
+  --card-halo-hover:var(--home-card-core-halo-hover);
+  border-color:#9a865f;
+  background:linear-gradient(150deg,rgba(25,60,57,.88),rgba(24,48,58,.58));
+}
+#homeMain .home-glass-card.is-featured>span:not(.card-feedback-surface){
+  color:#e1c795;border-color:#8f805d;background:rgba(91,74,43,.23)
+}
+
+/* Reuse the existing composited pointer layer; no extra event handlers. */
+#homeMain .home-glass-card .card-cursor-glow{
+  max-width:none;
+  background:radial-gradient(circle,rgba(124,234,207,.15),transparent 65%);
+  transition:opacity .35s ease;
+}
+#homeMain .home-glass-card.is-pointer-active .card-cursor-glow{opacity:var(--home-card-pointer-glow)}
+#homeMain .home-glass-card .card-feedback-surface::after{
+  border-color:#8bd9c6;opacity:0;transition:opacity .32s ease
+}
+#homeMain .home-glass-card:focus-within::before{opacity:var(--card-halo-hover)}
+#homeMain .home-glass-card:focus-within .card-feedback-surface::after{opacity:var(--home-card-hover-border)}
+#homeMain .home-glass-card:focus-within>.card-depth-shadow{opacity:var(--home-card-depth)}
+@media(hover:hover) and (pointer:fine){
+  #homeMain .home-glass-card:not(.is-planned):is(:hover,:focus-within){transform:translateY(-4px) scale(1.012)}
+  #homeMain .home-glass-card:not(.is-planned):active{transform:translateY(0) scale(.99)}
+  #homeMain .home-glass-card:hover::before{opacity:var(--card-halo-hover)}
+  #homeMain .home-glass-card:hover .card-feedback-surface::after{opacity:var(--home-card-hover-border)}
+  #homeMain .home-glass-card:hover>.card-depth-shadow{opacity:var(--home-card-depth)}
+}
+
+#homeMain .home-glass-card.is-planned{
+  background:linear-gradient(180deg,rgba(30,48,61,.43),rgba(14,29,40,.3));
+  border-color:#52666d;border-style:dashed;box-shadow:none
+}
+#homeMain .home-glass-card.is-planned::before,
+#homeMain .home-glass-card.is-planned::after{display:none}
+
+/* Course watermarks: open linework, cropped right edge, clear reading area.
+   These decorative SVG backgrounds add no content or animation loops. */
+#homeMain .home-glass-card[data-card-art]::after{
+  content:"";display:block;position:absolute;inset:0;
+  width:auto;height:auto;z-index:0;border:0;border-radius:inherit;
+  background-position:right -24px top -12px;background-size:min(68%,188px) 154px;background-repeat:no-repeat;
+  opacity:var(--home-card-art);pointer-events:none;
+  -webkit-mask-image:linear-gradient(100deg,transparent 25%,rgba(0,0,0,.15) 45%,#000 78%);
+  mask-image:linear-gradient(100deg,transparent 25%,rgba(0,0,0,.15) 45%,#000 78%);
+  transition:opacity .2s ease;
+}
+#homeMain .home-glass-card[data-card-art="cell"]::after{background-image:url("assets/card-cell.svg")}
+#homeMain .home-glass-card[data-card-art="dna"]::after{background-image:url("assets/card-dna.svg")}
+#homeMain .home-glass-card[data-card-art="membrane"]::after{background-image:url("assets/card-membrane.svg")}
+#homeMain .home-glass-card[data-card-art="passive"]::after{background-image:url("assets/card-passive.svg")}
+#homeMain .home-glass-card[data-card-art="mitochondrion"]::after{background-image:url("assets/card-mitochondrion.svg?v=20261205a")}
+#homeMain .home-glass-card[data-card-art="atp"]::after{background-image:url("assets/card-atp.svg")}
+#homeMain .home-glass-card[data-card-art="division"]::after{background-image:url("assets/card-division.svg")}
+#homeMain .home-route-card[data-card-art]::after{
+  background-size:248px 206px;opacity:var(--home-route-art)
+}
+@media(hover:hover) and (pointer:fine){
+  #homeMain .home-glass-card[data-card-art]:is(:hover,:focus-within)::after{opacity:var(--home-card-art-hover)}
+  #homeMain .home-route-card[data-card-art]:is(:hover,:focus-within)::after{opacity:var(--home-route-art-hover)}
+}
+@media(hover:none),(pointer:coarse){
+  #homeMain .home-glass-card .card-cursor-glow{display:none}
+  #homeMain .home-glass-card:is(:hover,:focus-within){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #homeMain .home-glass-card,#homeMain .home-glass-card::before,#homeMain .home-glass-card::after,#homeMain .home-glass-card>.card-depth-shadow{transition:none}
+  #homeMain .home-glass-card:is(:hover,:focus-within){transform:none!important}
+  #homeMain .home-glass-card .card-cursor-glow{display:none}
+}

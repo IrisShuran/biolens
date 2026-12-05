@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BioLens · 从细胞看见生命活动</title><meta name="description" content="以交互模型连接细胞结构、物质运输、遗传信息、能量转换与细胞分裂。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23112132'/%3E%3Cpath d='M12 7C36 18 4 22 28 33M28 7C4 18 36 22 12 33' stroke='%235fe1c2' fill='none' stroke-width='3'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dna-course.css"><link rel="stylesheet" href="cell.css"><link rel="stylesheet" href="mito.css"><link rel="stylesheet" href="atp.css"><link rel="stylesheet" href="course-links.css"><link rel="stylesheet" href="home.css?v=20261116a"><link rel="stylesheet" href="visual-system.css?v=1"><link rel="stylesheet" href="layout-system.css?v=1"><link rel="stylesheet" href="site-transition.css?v=3"><script src="site-transition.js?v=3"></script><link rel="stylesheet" href="glass.css?v=20261202b"><link rel="stylesheet" href="i18n.css"><link rel="stylesheet" href="type-system.css?v=20261117a"><link rel="stylesheet" href="motion.css?v=20261117a"><link rel="stylesheet" href="home-polish.css?v=20261203d"><script src="en-copy.js"></script><script src="i18n.js"></script><script src="motion.js?v=20261117a" defer></script></head>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BioLens · 从细胞看见生命活动</title><meta name="description" content="以交互模型连接细胞结构、物质运输、遗传信息、能量转换与细胞分裂。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23112132'/%3E%3Cpath d='M12 7C36 18 4 22 28 33M28 7C4 18 36 22 12 33' stroke='%235fe1c2' fill='none' stroke-width='3'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dna-course.css"><link rel="stylesheet" href="cell.css"><link rel="stylesheet" href="mito.css"><link rel="stylesheet" href="atp.css"><link rel="stylesheet" href="course-links.css"><link rel="stylesheet" href="home.css?v=20261116a"><link rel="stylesheet" href="visual-system.css?v=1"><link rel="stylesheet" href="layout-system.css?v=1"><link rel="stylesheet" href="site-transition.css?v=3"><script src="site-transition.js?v=3"></script><link rel="stylesheet" href="glass.css?v=20261205a"><link rel="stylesheet" href="i18n.css"><link rel="stylesheet" href="type-system.css?v=20261117a"><link rel="stylesheet" href="motion.css?v=20261117a"><link rel="stylesheet" href="home-polish.css?v=20261205c"><link rel="stylesheet" href="card-feedback.css?v=20261203a"><link rel="stylesheet" href="home-cards.css?v=20261205d"><script src="en-copy.js"></script><script src="i18n.js?v=20261205a"></script><script src="motion.js?v=20261117a" defer></script></head>
 <body><header><a class="brand" href="./"><span class="mark">B</span>BioLens<span class="brand-cn">生物，看得见</span></a><nav class="world-nav" aria-label="全站导航"><button id="worldHome" aria-pressed="true">学习首页</button><a class="world-map-link" href="curriculum.html">课程地图</a></nav><div class="bio-language" role="group" aria-label="选择语言"><button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" lang="en" aria-pressed="false">English</button></div></header>
 <main id="homeMain" class="home-main">
   <div class="home-depth-glow" aria-hidden="true"></div>
@@ -12,8 +12,15 @@
       <div class="home-actions"><a class="home-primary" href="#cell">进入细胞世界</a><a class="home-secondary" href="#homeCellStory">向下认识 BioLens <span aria-hidden="true">↓</span></a></div>
     </div>
     <div class="home-cell-visual" aria-label="细胞生命活动关系示意：细胞核、细胞膜与线粒体彼此联系">
-      <div class="home-cell-shell"><span class="home-nucleus">DNA</span><span class="home-organelle home-organelle-a">膜</span><span class="home-organelle home-organelle-b">ATP</span><span class="home-organelle home-organelle-c">分裂</span><i class="home-flow home-flow-a"></i><i class="home-flow home-flow-b"></i><i class="home-flow home-flow-c"></i></div>
+      <div class="home-cell-shell"><span class="home-nucleus">DNA</span>
+        <span class="home-orbit home-orbit-a"><span class="home-orbit-runner"><span class="home-orbit-counter"><span class="home-organelle home-organelle-a">膜</span></span></span></span>
+        <span class="home-orbit home-orbit-b"><span class="home-orbit-runner"><span class="home-orbit-counter"><span class="home-organelle home-organelle-b">ATP</span></span></span></span>
+        <span class="home-orbit home-orbit-c"><span class="home-orbit-runner"><span class="home-orbit-counter"><span class="home-organelle home-organelle-c">分裂</span></span></span></span>
+        <i class="home-flow home-flow-a"></i><i class="home-flow home-flow-b"></i><i class="home-flow home-flow-c"></i><i class="home-flow home-flow-d"></i><i class="home-flow home-flow-e"></i><i class="home-flow home-flow-f"></i>
+      </div>
+      <div class="home-hero-controls"><button type="button" class="hero-motion-toggle" aria-label="暂停首页预览动画" aria-pressed="false" disabled>暂停预览</button></div>
     </div>
+    <a class="home-scroll-cue" href="#homeCellStory"><span class="home-scroll-cue-track" aria-hidden="true"><i></i></span><span>向下探索</span></a>
   </section>
 
   <div class="home-narrative">
@@ -222,7 +229,7 @@
     <div class="home-section-heading"><div><p class="home-kicker">学习地图 / LEARNING MAP</p><h2 id="homeRoutesTitle">从一个问题，走向下一段发现。</h2></div><a href="curriculum.html">查看完整课程地图 →</a></div>
     <p class="home-map-lead">沿问题选择一条路线，也可以直接进入下方的学习单元。</p>
     <div class="home-route-grid">
-      <article class="home-route-card home-route-membrane" aria-labelledby="routeMatterTitle">
+      <article class="home-route-card home-route-membrane home-glass-card" data-card-theme="mint" data-card-art="membrane" aria-labelledby="routeMatterTitle"><i class="card-depth-shadow" aria-hidden="true"></i>
         <span>物质与能量</span><h3 id="routeMatterTitle">膜两侧的差异，怎样参与细胞工作？</h3>
         <p class="route-summary">从跨膜运动走向质子梯度，连接结构与能量转换。</p>
         <nav class="route-pathways" aria-label="物质与能量学习路线">
@@ -230,12 +237,12 @@
           <ol><li><a href="#mito">线粒体</a></li><li><a href="#atp">ATP 合成</a></li></ol>
         </nav>
       </article>
-      <article class="home-route-card home-route-genetic" aria-labelledby="routeGeneticTitle">
+      <article class="home-route-card home-route-genetic home-glass-card is-featured" data-card-theme="gold" data-card-art="dna" aria-labelledby="routeGeneticTitle"><i class="card-depth-shadow" aria-hidden="true"></i>
         <span>信息保存与分配</span><h3 id="routeGeneticTitle">一份遗传信息，怎样交给两个子细胞？</h3>
         <p class="route-summary">先观察 DNA 怎样复制，再追踪已复制遗传物质的分配。</p>
         <nav class="route-pathways" aria-label="信息保存与分配学习路线"><ol><li><a href="#dna">DNA 复制</a></li><li><a href="mitosis.html">细胞分裂</a></li></ol></nav>
       </article>
-      <article class="home-route-card home-route-expression" aria-labelledby="routeExpressionTitle">
+      <article class="home-route-card home-route-expression home-glass-card" data-card-theme="mint" data-card-art="cell" aria-labelledby="routeExpressionTitle"><i class="card-depth-shadow" aria-hidden="true"></i>
         <span>信息表达与运输</span><h3 id="routeExpressionTitle">基因的信息，怎样成为分泌蛋白？</h3>
         <p class="route-summary">转录与翻译仍在规划中，可先体验分泌蛋白的加工与运输。</p>
         <nav class="route-pathways" aria-label="信息表达与运输学习路线"><ol><li><span class="route-planned">转录与翻译 · 规划中</span></li><li><a href="#cell">分泌蛋白旅程</a></li></ol></nav>
@@ -246,14 +253,14 @@
   <section class="home-library" aria-labelledby="homeLibraryTitle">
     <div class="home-section-heading"><div><p class="home-kicker">当前课程库</p><h2 id="homeLibraryTitle">选择一个单元，开始探索。</h2></div><span>7 个可体验单元</span></div>
     <div class="home-module-grid">
-      <a href="#cell"><span>可体验</span><strong>细胞世界</strong><small>结构与协作</small></a>
-      <a href="membrane.html"><span>可体验</span><strong>细胞膜</strong><small>双层与膜蛋白</small></a>
-      <a class="is-featured" href="passive.html"><span>核心实验</span><strong>被动运输</strong><small>预测、实验与解释</small></a>
-      <a href="#dna"><span>可体验</span><strong>DNA 复制</strong><small>复制叉与酶</small></a>
-      <a href="mitosis.html"><span>可体验</span><strong>细胞分裂</strong><small>复制后的分配</small></a>
-      <a href="#mito"><span>可体验</span><strong>线粒体</strong><small>结构支持功能</small></a>
-      <a href="#atp"><span>可体验</span><strong>ATP 合成</strong><small>梯度与能量</small></a>
-      <div class="is-planned"><span>规划中</span><strong>RNA 转录与翻译</strong><small>尚无独立课程</small></div>
+      <a class="home-glass-card" data-card-theme="mint" data-card-art="cell" href="#cell"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>细胞世界</strong><small>结构与协作</small></a>
+      <a class="home-glass-card" data-card-theme="mint" data-card-art="membrane" href="membrane.html"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>细胞膜</strong><small>双层与膜蛋白</small></a>
+      <a class="home-glass-card" data-card-theme="mint" data-card-art="passive" href="passive.html"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>被动运输</strong><small>预测、实验与解释</small></a>
+      <a class="home-glass-card is-featured" data-card-theme="gold" data-card-art="dna" href="#dna"><i class="card-depth-shadow" aria-hidden="true"></i><span>核心实验</span><strong>DNA 复制</strong><small>复制叉与酶</small></a>
+      <a class="home-glass-card" data-card-theme="gold" data-card-art="division" href="mitosis.html"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>细胞分裂</strong><small>复制后的分配</small></a>
+      <a class="home-glass-card" data-card-theme="amber" data-card-art="mitochondrion" href="#mito"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>线粒体</strong><small>结构支持功能</small></a>
+      <a class="home-glass-card" data-card-theme="amber" data-card-art="atp" href="#atp"><i class="card-depth-shadow" aria-hidden="true"></i><span>可体验</span><strong>ATP 合成</strong><small>梯度与能量</small></a>
+      <div class="is-planned home-glass-card"><span>规划中</span><strong>RNA 转录与翻译</strong><small>尚无独立课程</small></div>
     </div>
   </section>
 
@@ -284,9 +291,11 @@
 <div class="atp-bottom"><section id="atpPredictSection" hidden><div class="eyebrow">预测干预 · 先预测再看结果</div><h2>先做一个预测</h2><p id="atpPredictPrompt"></p><div id="atpPredictChoices"></div><button id="atpPredictSubmit" disabled>提交预测</button><p id="atpPredictFeedback" class="atp-feedback" role="status"></p><button id="atpPredictRetry" hidden>重新预测</button><p id="atpPredictRetryNote" class="mito-small"></p></section><section id="atpCompareSection" hidden><div class="eyebrow">对照解释 · 同一阶段</div><h2 id="atpCompareHeading"></h2><span id="atpCompareLabel"></span><div class="atp-compare-head"><span></span><span>正常</span><span>内膜质子泄漏</span></div><div id="atpCompareBody"></div><p id="atpCompareCaveat"></p></section><section class="atp-limits"><div class="eyebrow">模型限制</div><h2>这个示意省略了什么？</h2><ul id="atpLimitList"></ul><p class="mito-small" id="atpScope"></p></section><section class="atp-sources"><div class="eyebrow">来源</div><h2>核对依据</h2><p class="mito-small" id="atpSourceList"></p><p class="mito-small">示意画面与文字为教学目的编写；具体分镜与复合体标注已按上列来源逐条核对，化学计量与能量换算不在本轮范围。</p></section></div>
 <footer class="atp-footer"><p>返回 <a href="#mito">线粒体结构探索</a> 继续查看结构；把结构、质子流动与 ATP 合成联系起来。</p></footer>
 </main><script src="app.js"></script><script src="experiments.js"></script><script src="lesson-player.js"></script><script src="helicase.js"></script><script src="dna-course.js"></script><script>
-window.showBioWorld=function(world){
+window.showBioWorld=function(world,preserveHomeAnchor=false){
   const apply=()=>{
     const home=world==='home',dna=world==='dna',mito=world==='mito',atp=world==='atp',cell=world==='cell';
+    const requested=document.getElementById(location.hash.slice(1));
+    const homeAnchor=preserveHomeAnchor&&home&&requested&&document.getElementById('homeMain').contains(requested)?requested:null;
     document.getElementById('homeMain').hidden=!home;
     document.getElementById('cellMain').hidden=!cell;
     document.getElementById('dnaMain').hidden=!dna;
@@ -294,10 +303,11 @@ window.showBioWorld=function(world){
     document.getElementById('atpMain').hidden=!atp;
     document.getElementById('worldHome').setAttribute('aria-pressed',home);
     if(dna===false&&typeof playing!=='undefined'){playing=false;document.getElementById('play').textContent='播放'}
-    history.replaceState(history.state,'',location.pathname+location.search+(home?'':dna?'#dna':mito?'#mito':atp?'#atp':'#cell'));
+    history.replaceState(history.state,'',location.pathname+location.search+(homeAnchor?'#'+homeAnchor.id:home?'':dna?'#dna':mito?'#mito':atp?'#atp':'#cell'));
     window.dispatchEvent(new Event('bioworldchange'));
-    window.scrollTo({top:0,behavior:'instant'});
+    if(homeAnchor)homeAnchor.scrollIntoView({block:'start',behavior:'instant'});
+    else window.scrollTo({top:0,behavior:'instant'});
   };
   if(window.BioMotion)window.BioMotion.switchWorld(world,apply);else apply();
-};document.getElementById('worldHome').onclick=()=>showBioWorld('home');window.addEventListener('hashchange',()=>{const world=location.hash.slice(1);if(!world||['home','cell','dna','mito','atp'].includes(world))showBioWorld(world||'home')});showBioWorld(location.hash==='#cell'?'cell':location.hash==='#dna'?'dna':location.hash==='#mito'?'mito':location.hash==='#atp'?'atp':'home');
-</script><script src="visual-system.js?v=1"></script><script src="lesson-loader.js?v=20261202c"></script><script src="home-motion.js?v=20261203d"></script><script src="home-i18n.js?v=20261203d"></script></body></html>
+};document.getElementById('worldHome').onclick=()=>showBioWorld('home');window.addEventListener('hashchange',()=>{const world=location.hash.slice(1);if(!world||['home','cell','dna','mito','atp'].includes(world))showBioWorld(world||'home')});showBioWorld(location.hash==='#cell'?'cell':location.hash==='#dna'?'dna':location.hash==='#mito'?'mito':location.hash==='#atp'?'atp':'home',true);
+</script><script src="visual-system.js?v=20261203a"></script><script src="lesson-loader.js?v=20261202c"></script><script src="home-river.js?v=20261203c"></script><script src="home-motion.js?v=20261205b"></script><script src="home-i18n.js?v=20261203e"></script></body></html>

@@ -1,5 +1,10 @@
 (() => {
   const copy = {
+    '暂停预览': 'Pause preview',
+    '继续预览': 'Resume preview',
+    '暂停首页预览动画': 'Pause the home preview',
+    '继续首页预览动画': 'Resume the home preview',
+    '向下探索': 'Explore below',
     "学习地图 / LEARNING MAP": "LEARNING MAP",
     "从一个问题，走向下一段发现。": "Follow a question to your next discovery.",
     "查看完整课程地图 →": "View the full learning map →",

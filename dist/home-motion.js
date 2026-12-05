@@ -5,6 +5,9 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canObserve = 'IntersectionObserver' in window;
   const hero = home.querySelector('.home-hero');
+  const heroVisibilityTarget = home.querySelector('.home-cell-shell') || hero;
+  const heroButton = home.querySelector('.hero-motion-toggle');
+  let heroPaused = false, heroUiState = '';
   const narrative = home.querySelector('.home-narrative');
   const storyList = home.querySelector('.home-sequence-stage');
   const rail = home.querySelector('.narrative-path');
@@ -16,17 +19,31 @@
   let observer, homeInView = !canObserve, heroInView = false, narrativeInView = false;
   let frame = 0, needsMeasure = true, railStart = 0, railHeight = 1, currentTemperature = -1;
   let lastScroll = window.scrollY, cachedHeader = 76, cachedTravel = 1;
+  let focusedStory = null;
   const stories = [...home.querySelectorAll('.home-story')].map(section => ({
     section, stage: section.querySelector('.story-stage'), copy: section.querySelector('.story-copy'),
     visual: section.querySelector('.story-visual'), graphic: section.querySelector('.story-graphic'),
     parallax: section.querySelector('.story-parallax'), glow: section.querySelector('.story-glow'),
     button: section.querySelector('.story-motion-toggle'), entryAnimations: [],
     inView: false, graphicInView: false, ready: true,
-    revealed: !canObserve || reduceMotion.matches, manuallyPaused: false
+    revealed: !canObserve || reduceMotion.matches || window.innerWidth <= 700, manuallyPaused: false
   }));
 
+  function selectStoryFocus() {
+    const candidates = stories.filter(story => story.inView && story.graphicInView && story.revealed && story.ready);
+    const centre = (window.innerHeight + cachedHeader) / 2 + window.scrollY;
+    const distance = story => Math.abs((story.metrics?.centre ?? centre) - centre);
+    let next = candidates.includes(focusedStory) ? focusedStory : null;
+    candidates.forEach(story => {
+      // A small dead band keeps trackpad micro-movements from flipping the focus.
+      if (!next || distance(story) + 24 < distance(next)) next = story;
+    });
+    const changed = next !== focusedStory;
+    focusedStory = next;
+    return changed;
+  }
   function syncStory(story) {
-    const running = canObserve && story.inView && story.graphicInView && story.revealed && story.ready &&
+    const running = canObserve && story === focusedStory && story.inView && story.graphicInView && story.revealed && story.ready &&
       !story.manuallyPaused && !reduceMotion.matches && !document.hidden && !home.hidden;
     story.section.classList.toggle('is-running', running);
     const english = document.documentElement.lang.startsWith('en');
@@ -42,10 +59,26 @@
     }
   }
   function syncStories() {
+    selectStoryFocus();
     stories.forEach(syncStory);
     const enabled = canObserve && homeInView && !home.hidden && !document.hidden && !reduceMotion.matches;
     home.classList.toggle('is-ambient-running', enabled);
-    hero?.classList.toggle('is-running', enabled && heroInView);
+    hero?.classList.toggle('is-running', enabled && heroInView && !heroPaused && !focusedStory);
+    if (heroButton) {
+      const english = document.documentElement.lang.startsWith('en'), disabled = reduceMotion.matches || !canObserve;
+      const state = `${heroPaused}:${english}:${disabled}`;
+      if (state !== heroUiState) {
+        heroButton.disabled = disabled;
+        heroButton.textContent = english ? (heroPaused ? 'Resume preview' : 'Pause preview') : (heroPaused ? '继续预览' : '暂停预览');
+        heroButton.setAttribute('aria-pressed', String(heroPaused));
+        heroButton.setAttribute('aria-label', english ? (heroPaused ? 'Resume the home preview' : 'Pause the home preview') : (heroPaused ? '继续首页预览动画' : '暂停首页预览动画'));
+        heroUiState = state;
+      }
+    }
+    stories.forEach(story => {
+      if (!enabled || !story.inView || story.manuallyPaused) { story.nodePulse?.cancel(); story.nodePulse = null; }
+    });
+    window.BioRiver?.setActive(enabled && ((heroInView && !heroPaused && !focusedStory) || (narrativeInView && focusedStory && !focusedStory.manuallyPaused)));
     narrative?.classList.toggle('is-path-running', enabled && narrativeInView && stories.some(story => story.section.classList.contains('is-running')));
   }
   function settle(story) {
@@ -59,22 +92,21 @@
     story.revealed = true;
     story.section.classList.remove('is-waiting');
     // Content has a fully visible underlying style. Cancelling never freezes a half-fade.
-    if (immediate || reduceMotion.matches || !story.visual.animate || home.hidden || document.hidden) {
+    if (immediate || reduceMotion.matches || window.innerWidth <= 700 || !story.visual.animate || home.hidden || document.hidden) {
       settle(story); return;
     }
     story.ready = false;
-    const mobile = window.innerWidth <= 700;
     const side = story.section.classList.contains('story-reverse') ? 1 : -1;
-    const x = mobile ? 0 : side * 28;
-    const options = { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' };
+    const x = side * 18;
+    const options = { duration: 400, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' };
+    // Copy is readable throughout. Only the illustration receives an entrance.
     story.entryAnimations = [
-      story.visual.animate([{ transform: `translate3d(${x}px,${mobile ? 14 : 6}px,0)`, opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }], options),
-      story.copy.animate([{ transform: `translate3d(${-x}px,${mobile ? 10 : 0}px,0)`, opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }], { ...options, duration: 660, delay: 40 }),
-      story.glow.animate([{ transform: 'scale(.94)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { ...options, duration: 760 })
+      story.visual.animate([{ transform: `translate3d(${x}px,6px,0)`, opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }], options)
     ];
     story.entryAnimations.at(-1).onfinish = () => settle(story);
     syncStories();
   }
+  heroButton?.addEventListener('click', () => { heroPaused = !heroPaused; syncStories(); });
   stories.forEach(story => {
     story.section.classList.toggle('is-waiting', !story.revealed);
     story.button.addEventListener('click', () => { story.manuallyPaused = !story.manuallyPaused; syncStories(); });
@@ -97,6 +129,33 @@
       rail.style.height = `${railHeight}px`;
     }
     nodes.forEach((node, index) => { node.style.top = `${(stories[index]?.metrics.centre || railStart) - railStart}px`; });
+    if (window.BioRiver) {
+      const shell = home.querySelector('.home-cell-shell'), copy = home.querySelector('.home-hero-copy');
+      const heroRect = hero?.getBoundingClientRect(), cellRect = shell?.getBoundingClientRect();
+      if (heroRect && cellRect) {
+        const protectedAreas = [];
+        const protect = (element, dim) => {
+          if (!element) return;
+          const rect = element.getBoundingClientRect();
+          protectedAreas.push({ left: rect.left - 18, right: rect.right + 18, top: rect.top + scroll - 18, bottom: rect.bottom + scroll + 18, dim });
+        };
+        protect(copy, .07); protect(shell, .22);
+        stories.forEach(story => { protect(story.copy, .07); protect(story.visual, .22); });
+        window.BioRiver.setLayout({
+          originX: cellRect.left + cellRect.width / 2,
+          startY: cellRect.top + scroll + cellRect.height * .55,
+          bendY: heroRect.bottom + scroll + 60,
+          endY: stories.at(-1).metrics.top + stories.at(-1).metrics.height,
+          nodes: stories.map(story => story.metrics.centre), protected: protectedAreas,
+          onNode(index) {
+            const story = stories[index], ring = nodes[index]?.querySelector('b');
+            if (!story?.inView || story !== focusedStory || story.manuallyPaused || reduceMotion.matches || document.hidden || home.hidden) return;
+            story.nodePulse?.cancel();
+            story.nodePulse = ring?.animate?.([{ transform: 'scale(.45)', opacity: .45 }, { transform: 'scale(1.8)', opacity: 0 }], { duration: 1400, easing: 'ease-out' });
+          }
+        });
+      }
+    }
     needsMeasure = false;
   }
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -112,6 +171,7 @@
       });
     }
     lastScroll = scroll;
+    window.BioRiver?.setScroll(scroll);
     const cursor = scroll + height * .55;
     let nearest = 0;
     stories.forEach((story, index) => {
@@ -121,6 +181,7 @@
       temperatures.forEach((layer, index) => layer.classList.toggle('is-active', index === nearest));
       currentTemperature = nearest;
     }
+    if (selectStoryFocus()) syncStories();
     if (!homeInView || reduceMotion.matches) return;
     const lit = clamp(cursor - railStart, 0, railHeight);
     if (progressLine) progressLine.style.transform = `scaleY(${lit / railHeight})`;
@@ -133,7 +194,7 @@
       node.classList.toggle('is-current', passed && (index === stories.length - 1 || cursor < stories[index + 1].metrics.centre));
     });
     stories.forEach(story => {
-      if (!story.inView || !story.ready || story.manuallyPaused) return;
+      if (!story.section.classList.contains('is-running')) return;
       const offset = clamp((story.metrics.centre - (scroll + height / 2)) / height * 10, -6, 6);
       story.parallax.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
     });
@@ -153,24 +214,27 @@
           if (entry.target === story.stage) {
             story.inView = entry.isIntersecting;
             if (!story.inView && story.entryAnimations.length) settle(story);
-          } else story.graphicInView = entry.isIntersecting && entry.intersectionRatio > 0;
+          // A sliver at the viewport edge should not start a competing loop.
+          } else story.graphicInView = entry.isIntersecting && entry.intersectionRatio >= .55;
         }
         if (entry.target === home) homeInView = entry.isIntersecting;
-        if (entry.target === hero) heroInView = entry.isIntersecting;
+        if (entry.target === heroVisibilityTarget) heroInView = entry.isIntersecting;
         if (entry.target === narrative) narrativeInView = entry.isIntersecting;
       });
       syncStories(); schedule();
-    }, { threshold: [0, .01], rootMargin: `-${headerHeight()}px 0px 0px 0px` });
-    [home, hero, narrative, ...stories.flatMap(story => [story.stage, story.graphic])].filter(Boolean).forEach(target => visibility.observe(target));
+    }, { threshold: [0, .01, .55], rootMargin: `-${headerHeight()}px 0px 0px 0px` });
+    [home, heroVisibilityTarget, narrative, ...stories.flatMap(story => [story.stage, story.graphic])].filter(Boolean).forEach(target => visibility.observe(target));
     const entrance = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const story = stories.find(item => item.stage === entry.target);
+        if (!entry.isIntersecting || entry.intersectionRatio < .18) return;
+        const story = stories.find(item => item.visual === entry.target);
         if (story) reveal(story);
         entrance.unobserve(entry.target);
       });
-    }, { threshold: .01, rootMargin: '0px 0px -6% 0px' });
-    stories.forEach(story => entrance.observe(story.stage));
+    }, { threshold: .18, rootMargin: `-${headerHeight()}px 0px -${Math.round(window.innerHeight * .1)}px 0px` });
+    // Observe the artwork itself; the stage includes centring space that can
+    // enter the viewport long before there is anything for the visitor to see.
+    stories.forEach(story => entrance.observe(story.visual));
     home.classList.add('has-motion');
   }
   if ('ResizeObserver' in window) {
@@ -178,7 +242,10 @@
     [home, hero, ...stories.map(story => story.stage)].filter(Boolean).forEach(target => layoutObserver.observe(target));
   }
   window.addEventListener('scroll', () => schedule(), { passive: true });
-  window.addEventListener('resize', () => schedule(true), { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 700) stories.forEach(story => reveal(story, true));
+    schedule(true);
+  }, { passive: true });
   window.addEventListener('pageshow', () => schedule(true));
   window.addEventListener('biolanguagechange', () => { syncStories(); schedule(true); });
   window.addEventListener('bioworldchange', () => {

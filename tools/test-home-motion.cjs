@@ -60,7 +60,7 @@ function boot({ mobile = false, reduced = false, io = true, animate = true } = {
     get reads() { return reads; }, get frames() { return frames.size; },
     flush() { for (const [id, fn] of [...frames]) { frames.delete(id); fn(16); } },
     visible(index, visible = true) { observers[0].callback([scenes[index].stage, scenes[index].graphic].map(target => ({ target, isIntersecting: visible, intersectionRatio: visible ? 1 : 0 }))); },
-    enter(index) { observers[1].callback([{ target: scenes[index].stage, isIntersecting: true }]); },
+    enter(index, ratio = 1) { observers[1].callback([{ target: scenes[index].visual, isIntersecting: true, intersectionRatio: ratio }]); },
     complete(index) { for (const part of ['visual', 'copy', 'glow']) scenes[index][part].animations.at(-1)?.finish(); },
     ambient() { observers[0].callback([home, hero, narrative].map(target => ({ target, isIntersecting: true, intersectionRatio: 1 }))); },
     resize() { resizeObservers.forEach(callback => callback()); }
@@ -69,16 +69,20 @@ function boot({ mobile = false, reduced = false, io = true, animate = true } = {
 }
 for (const mobile of [false, true]) {
   const page = boot({ mobile }); page.ambient();
-  assert(page.scenes.every(scene => scene.section.classList.contains('is-waiting')));
+  assert(page.scenes.every(scene => scene.section.classList.contains('is-waiting') === !mobile));
   for (const [index, scene] of page.scenes.entries()) {
+    if (index) page.visible(index - 1, false);
     page.visible(index); page.enter(index);
     assert(!scene.section.classList.contains('is-waiting'));
     const entrance = scene.visual.animations[0];
-    assert.equal(entrance.options.duration, 700); assert.equal(entrance.options.fill, 'backwards');
-    const expectedX = mobile ? 0 : index % 2 ? 28 : -28;
-    assert(entrance.keyframes[0].transform.startsWith(`translate3d(${expectedX}px,`));
-    for (const part of ['visual', 'copy', 'glow']) {
-      for (const frame of scene[part].animations[0].keyframes) assert(Object.keys(frame).every(key => key === 'transform' || key === 'opacity'));
+    assert.equal(scene.copy.animations.length, 0, 'text stays readable without a competing fade');
+    assert.equal(scene.glow.animations.length, 0, 'the entrance does not expand another competing layer');
+    if (mobile) assert.equal(entrance, undefined, 'narrow screens show content immediately');
+    else {
+      assert(entrance.options.duration <= 400); assert.equal(entrance.options.fill, 'backwards');
+      const expectedX = index % 2 ? 18 : -18;
+      assert(entrance.keyframes[0].transform.startsWith(`translate3d(${expectedX}px,`));
+      for (const frame of entrance.keyframes) assert(Object.keys(frame).every(key => key === 'transform' || key === 'opacity'));
     }
     // Scroll remains completely still; the independent animation completion reveals the model.
     const scrollBefore = page.window.scrollY; page.complete(index);
@@ -89,10 +93,11 @@ for (const mobile of [false, true]) {
     scene.button.emit('click'); assert(scene.section.classList.contains('is-running'));
     page.visible(index, false); assert(!scene.section.classList.contains('is-running'));
     page.visible(index); page.enter(index);
-    assert.equal(scene.visual.animations.length, 1, 'reverse scrolling never hides/restarts an already-read chapter');
+    assert.equal(scene.visual.animations.length, mobile ? 0 : 1, 'reverse scrolling never hides/restarts an already-read chapter');
     assert(scene.section.classList.contains('is-running'));
   }
-  assert(page.scenes[0].section.classList.contains('is-running') && page.scenes[1].section.classList.contains('is-running'), 'adjacent visible chapters coexist, never swap in one held viewport');
+  page.visible(4, false); page.visible(0); page.visible(1);
+  assert.equal(page.scenes.filter(scene => scene.section.classList.contains('is-running')).length, 1, 'adjacent readable chapters share one motion focus');
   const reads = page.reads;
   for (let index = 0; index < 20; index++) { page.window.scrollY = index * 4; page.window.emit('scroll'); }
   assert.equal(page.frames, 1, 'one shared frame for scroll work'); page.flush();
@@ -121,6 +126,34 @@ for (const mobile of [false, true]) {
   page.scenes[4].height += 40; page.resize(); page.flush();
   assert.notEqual(page.rail.style.height, previousHeight, 'path remeasures after content reflow');
 }
+const edge = boot(); edge.ambient(); edge.visible(0);
+assert(edge.observers[1].targets.includes(edge.scenes[0].visual), 'entrance follows actual artwork, not stage padding');
+edge.enter(0, .05);
+assert(edge.scenes[0].section.classList.contains('is-waiting'), 'a first intersection callback must not spend the entrance below the viewport');
+edge.enter(0, .2); edge.complete(0);
+assert(edge.scenes[0].section.classList.contains('is-running'));
+edge.observers[0].callback([{ target: edge.scenes[0].graphic, isIntersecting: true, intersectionRatio: .15 }]);
+assert(!edge.scenes[0].section.classList.contains('is-running'), 'a trailing sliver pauses without hiding readable copy');
+assert(!edge.scenes[0].section.classList.contains('is-waiting'));
+edge.observers[0].callback([{ target: edge.scenes[0].graphic, isIntersecting: true, intersectionRatio: .6 }]);
+assert(edge.scenes[0].section.classList.contains('is-running'), 'the model resumes when most of it is visible');
+assert.equal(edge.scenes[0].visual.animations.length, 1, 'visibility changes never replay the entrance');
+const focus = boot(); focus.ambient();
+for (const index of [0, 1]) { focus.visible(index); focus.enter(index); focus.complete(index); }
+const centres = focus.scenes.slice(0, 2).map(scene => scene.top + scene.height / 2);
+const midpointScroll = (centres[0] + centres[1]) / 2 - (focus.window.innerHeight + 76) / 2;
+const moveFocus = offset => { focus.window.scrollY = midpointScroll + offset; focus.window.emit('scroll'); focus.flush(); };
+moveFocus(-5); assert(focus.scenes[0].section.classList.contains('is-running'));
+moveFocus(5); assert(focus.scenes[0].section.classList.contains('is-running'), 'tiny movements at the boundary preserve the current focus');
+const focusReads = focus.reads;
+moveFocus(40); assert(focus.scenes[1].section.classList.contains('is-running'));
+assert(!focus.scenes[0].section.classList.contains('is-running'));
+assert.equal(focus.reads, focusReads, 'changing motion focus uses cached positions');
+focus.scenes[1].button.emit('click');
+assert(focus.scenes.every(scene => !scene.section.classList.contains('is-running')), 'pausing the centred scene does not start a competing neighbour');
+focus.scenes[1].button.emit('click'); moveFocus(-40);
+assert(focus.scenes[0].section.classList.contains('is-running'));
+assert(focus.scenes.slice(0, 2).every(scene => !scene.section.classList.contains('is-waiting') && scene.visual.animations.length === 1), 'focus handoff neither hides nor replays content');
 const interrupted = boot(); interrupted.visible(0); interrupted.enter(0);
 const unfinished = interrupted.scenes[0].visual.animations[0]; interrupted.visible(0, false);
 assert(unfinished.cancelled, 'offscreen entrance settles into the fully visible underlying style');
@@ -144,7 +177,7 @@ assert(fallback.scenes.every(scene => scene.button.disabled));
 const noWAAPI = boot({ animate: false }); noWAAPI.visible(0); noWAAPI.enter(0);
 assert(noWAAPI.scenes[0].section.classList.contains('is-running'));
 for (const forbidden of ['ScrollTrigger', 'gsap', 'preventDefault', 'scrollTo(', 'scrollBy(', 'scrollTop =', "addEventListener('wheel'", "addEventListener('touchmove'"]) assert(!source.includes(forbidden), forbidden);
-console.log('Passed: native document scrolling, one-shot complete entries, reverse/fast scroll, coalesced passive frames without layout reads, actual-centre path nodes, adjacent visible loops, screen/tab pause, keyboard access, bilingual controls and reduced-motion/API fallbacks.');
+console.log('Passed: native document scrolling, illustration-only entrances, immediately readable text/mobile content, stable single motion focus with manual pause, reverse/fast scroll, cached geometry, screen/tab pause, keyboard access, bilingual controls and reduced-motion/API fallbacks.');
 
 const css = fs.readFileSync(path.join(root, 'dist/home-polish.css'), 'utf8');
 for (const name of ['cell-vesicle', 'dna-leading', 'fragment-one', 'fragment-two', 'fragment-three', 'membrane-traveler', 'energy-proton', 'energy-atp', 'division-left', 'division-right', 'division-fiber', 'division-chromosome']) {

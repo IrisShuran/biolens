@@ -1,0 +1,18 @@
+/* Shared feedback for the home routes and the standalone learning map. */
+.has-card-feedback{position:relative;isolation:isolate}
+.has-card-feedback>:not(.card-feedback-surface){position:relative;z-index:1}
+.has-card-feedback>.card-feedback-surface{display:block;position:absolute;inset:0;z-index:0;width:auto;height:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:inherit;background:none;overflow:hidden;pointer-events:none}
+.has-card-feedback .card-cursor-glow{display:block;position:absolute;left:0;top:0;width:360px;height:360px;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:50%;line-height:0;background:radial-gradient(circle,rgba(145,215,196,.14),rgba(103,203,177,.08) 34%,rgba(217,184,121,.025) 48%,transparent 69%);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.has-card-feedback.is-pointer-active .card-cursor-glow{opacity:1}
+.has-card-feedback:focus-within .card-cursor-glow{opacity:.65}
+.has-card-feedback .card-feedback-surface::after{content:"";position:absolute;inset:0;border:1px solid #83c6b0;border-radius:inherit;opacity:0;transition:opacity .22s ease}
+.has-card-feedback:hover .card-feedback-surface::after,.has-card-feedback:focus-within .card-feedback-surface::after{opacity:.65}
+.learning-map-page .has-card-feedback{position:relative;transition:transform .22s var(--map-ease),opacity .22s ease}
+.learning-map-page .has-card-feedback:hover,.learning-map-page .has-card-feedback:focus-within{border-color:#75b3a3;transform:translate3d(0,-2px,0)}
+.learning-map-page .has-card-feedback:active{transform:translate3d(0,0,0) scale(.997)}
+.learning-map-page .map-connection summary{position:relative;transition:opacity .2s ease}
+.learning-map-page .map-connection summary:hover{background:rgba(145,215,196,.04)}
+@media(hover:none),(pointer:coarse){.has-card-feedback .card-cursor-glow{display:none}.learning-map-page .has-card-feedback:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.has-card-feedback,.has-card-feedback *{transition:none!important}.has-card-feedback .card-cursor-glow{display:none}.learning-map-page .has-card-feedback:hover,.learning-map-page .has-card-feedback:focus-within,.learning-map-page .has-card-feedback:active{transform:none}}
+
+.has-card-feedback.home-route-card::after,.home-library .home-module-grid>a.has-card-feedback::after,.bio-related>a.has-card-feedback::after{display:none}
