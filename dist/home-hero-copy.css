@@ -1,0 +1,11 @@
+/* Homepage copy accents; preserve the existing hero grid and illustration. */
+.home-hero-facts{display:flex;flex-wrap:wrap;gap:18px 28px;margin:28px 0 0;padding:0}
+.home-hero-facts>div{padding-left:14px;border-left:1px solid rgba(145,215,196,.25)}
+.home-hero-facts dt{margin:0;color:#e5c58e;font-size:18px;font-weight:700;line-height:1.5}
+.home-hero-facts dd{margin:3px 0 0;color:#a9bec3;font-size:12px;line-height:1.6}
+.home-hero-controls{position:relative;align-items:center;width:100%;gap:8px}
+.home-hero-caption{margin:0;max-width:calc(100% - 60px);color:#9ab5b7;font-size:12px;line-height:1.8;text-align:center;letter-spacing:.04em;text-wrap:balance}
+.home-hero-controls .hero-motion-icon{position:absolute;left:calc(100% - 36px);display:grid;place-items:center;width:32px;min-height:32px;padding:0;border-color:transparent;background:transparent;color:#9ab5b7;font-size:14px}
+.home-hero-controls .hero-motion-icon:hover{border-color:#3a5b67;color:#d6e7e4}
+.home-hero-controls .hero-motion-icon:focus-visible{outline:2px solid #91d7c4;outline-offset:3px}
+@media(max-width:700px){.home-hero-facts{gap:14px 20px;margin-top:24px}.home-hero-facts>div{padding-left:10px}.home-hero-facts dt{font-size:16px}.home-hero-facts dd{font-size:11px}.home-hero-caption{font-size:11px}}

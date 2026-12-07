@@ -69,9 +69,10 @@
       const state = `${heroPaused}:${english}:${disabled}`;
       if (state !== heroUiState) {
         heroButton.disabled = disabled;
-        heroButton.textContent = english ? (heroPaused ? 'Resume preview' : 'Pause preview') : (heroPaused ? '继续预览' : '暂停预览');
+        heroButton.querySelector('[aria-hidden]').textContent = heroPaused ? '▶' : 'Ⅱ';
         heroButton.setAttribute('aria-pressed', String(heroPaused));
         heroButton.setAttribute('aria-label', english ? (heroPaused ? 'Resume the home preview' : 'Pause the home preview') : (heroPaused ? '继续首页预览动画' : '暂停首页预览动画'));
+        heroButton.title = heroButton.getAttribute('aria-label');
         heroUiState = state;
       }
     }

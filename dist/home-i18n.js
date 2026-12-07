@@ -1,5 +1,10 @@
 (() => {
   const copy = {
+    '个可体验单元': 'lessons to explore',
+    '条学习路线': 'learning routes',
+    '先预测': 'Predict first',
+    '再用模型检验': 'Then test with a model',
+    '从细胞结构，看见生命活动的联系': 'Explore cell structures. See how life’s processes connect.',
     '暂停预览': 'Pause preview',
     '继续预览': 'Resume preview',
     '暂停首页预览动画': 'Pause the home preview',
