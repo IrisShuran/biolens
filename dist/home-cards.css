@@ -100,6 +100,10 @@
 #homeMain .home-glass-card[data-card-art="mitochondrion"]::after{background-image:url("assets/card-mitochondrion.svg?v=20261205a")}
 #homeMain .home-glass-card[data-card-art="atp"]::after{background-image:url("assets/card-atp.svg")}
 #homeMain .home-glass-card[data-card-art="division"]::after{background-image:url("assets/card-division.svg")}
+#homeMain .home-glass-card[data-card-art="water"]::after{background-image:url("assets/card-water.svg")}
+#homeMain .home-glass-card[data-card-art="size"]::after{background-image:url("assets/card-size.svg")}
+#homeMain .home-glass-card[data-card-art="osmosis"]::after{background-image:url("assets/card-osmosis.svg")}
+#homeMain .home-glass-card[data-card-art="pump"]::after{background-image:url("assets/card-pump.svg")}
 #homeMain .home-route-card[data-card-art]::after{
   background-size:248px 206px;opacity:var(--home-route-art)
 }

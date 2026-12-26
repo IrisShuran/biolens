@@ -3,7 +3,7 @@
   --map-width:1160px;--map-line:#2a424d;--map-ink:#e6eff1;--map-muted:#adbec5;--map-mint:#91d7c4;
   --map-ease:cubic-bezier(.22,.72,.22,1);--map-anchor:100px;
   margin:0;background:radial-gradient(ellipse at 90% 6%,rgba(41,91,93,.2),transparent 36%),#0c1924;
-  color:var(--map-ink);font:15px/1.7 "Segoe UI Variable Text","Segoe UI",Inter,"Microsoft YaHei","PingFang SC",sans-serif
+  color:var(--map-ink);font:var(--type-reading-weight) 15px/1.7 var(--type-text)
 }
 .learning-map-page a{color:#b4e5d5}
 .learning-map-page a:focus-visible,.learning-map-page button:focus-visible,.learning-map-page summary:focus-visible{outline:2px solid #d9b879;outline-offset:4px}
@@ -15,7 +15,7 @@
 }
 .learning-map-page .bio-shell-brand{gap:10px;min-width:0;color:#e2eeef;font-size:24px;letter-spacing:-.035em}
 .learning-map-page .bio-shell-mark{width:35px;height:37px;flex:none;border-radius:11px;background:#214753;color:#9de9d2;font-size:28px}
-.learning-map-page .bio-shell-tagline{color:#a5b9bf;font:12px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.02em;white-space:nowrap}
+.learning-map-page .bio-shell-tagline{color:#a5b9bf;font:var(--type-reading-weight) 12px/1.4 var(--type-text);letter-spacing:.02em;white-space:nowrap}
 .learning-map-page .bio-shell-actions{display:flex;align-items:center;gap:6px;width:auto;justify-self:center;font-family:inherit}
 .learning-map-page .bio-shell-actions a{justify-content:center;min-height:44px;padding:9px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b5c8cc;font-size:13px;font-weight:600;line-height:1.4;font-family:inherit;text-decoration:none;transition:transform .2s,opacity .2s}
 .learning-map-page .bio-shell-actions a[aria-current="page"]{background:#244a4e;border-color:#416967;color:#e4fff6}
@@ -34,7 +34,7 @@
 .learning-map-page p{color:var(--map-muted);line-height:1.8}
 .learning-map-page .map-intro{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:center;gap:48px;max-width:none;padding:40px 0 36px}
 .learning-map-page .map-intro-copy{min-width:0}
-.learning-map-page .map-intro h1{max-width:none;margin:15px 0 16px;color:#edf4f5;font-size:clamp(34px,3.6vw,48px);font-weight:600;line-height:1.18;letter-spacing:-.025em;text-wrap:initial}
+.learning-map-page .map-intro h1{max-width:none;margin:15px 0 16px;color:#edf4f5;font-size:clamp(34px,3.6vw,48px);font-weight:var(--type-heading-weight);line-height:1.18;letter-spacing:-.025em;text-wrap:initial}
 .learning-map-page .map-intro h1 span{display:block;white-space:nowrap}
 .learning-map-page .map-intro h1 span+span{margin-top:4px;color:#9edbc8}
 html[lang="en"] .learning-map-page .map-intro h1{font-size:clamp(32px,3.4vw,44px)}
@@ -73,7 +73,7 @@ html[lang="en"] .learning-map-page .map-intro h1 span{white-space:normal;word-br
 .learning-map-page .map-branch li{margin:0;padding:0;border-top:1px solid #2c4955}
 .learning-map-page .map-lesson{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:62px;padding:12px 0;color:#c7e9df;text-decoration:none;transition:transform .2s,opacity .2s}
 .learning-map-page .map-lesson strong{display:block;color:#cdece2;font-size:14px;font-weight:600;line-height:1.6}
-.learning-map-page .map-lesson small{display:block;margin:2px 0 0;color:#9eb5bc;font-size:12px;line-height:1.6}
+.learning-map-page .map-lesson small{display:block;margin:2px 0 0;color:#9eb5bc;font-size:13px;line-height:1.6}
 .learning-map-page .map-lesson>span:last-child{flex:none;color:#8bbcad}
 .learning-map-page .map-lesson:hover,.learning-map-page .map-branch h3 a:hover{transform:translateX(2px)}
 .learning-map-page .map-branch .planned{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed #4d6266;color:#b1bcb6;font-size:12px;line-height:1.7}

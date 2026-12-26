@@ -48,7 +48,9 @@ Open <http://127.0.0.1:4188/>. Source files and assets are in `dist/`. No npm in
 
 BioLens uses simplified teaching models for high-school biology and selected AP Biology topics. Particle counts, motion speeds, and structural proportions illustrate concepts; they are not biological measurements. Learning outcomes have not been evaluated in a formal study. BioLens is not a complete AP exam preparation course and is not endorsed by College Board.
 
-Planned topics such as transcription, translation, osmosis, active transport, and a dedicated cell-cycle unit do not yet have standalone lessons and are not counted as covered. See the [curriculum mapping draft](AP_MAPPING.md), [Chinese–English terminology guide](TERMINOLOGY_ZH_EN.md), and [translation review](TRANSLATION_REVIEW.md) for curriculum references and bilingual review notes.
+The lesson library and learning map include four bilingual review labs. Open [water and hydrogen bonds](http://127.0.0.1:4188/review.html?topic=water&lang=en), [cell size](http://127.0.0.1:4188/review.html?topic=size&lang=en), [osmosis and water potential](http://127.0.0.1:4188/review.html?topic=osmosis&lang=en), or [the sodium–potassium pump](http://127.0.0.1:4188/review.html?topic=pump&lang=en) on the local server. Make a prediction, change the model, then check a written explanation against the key points. Answers stay on the current page. The osmosis graph uses illustrative data. The pump models one mechanism of active transport.
+
+Planned topics such as transcription, translation, endocytosis, exocytosis and a dedicated cell-cycle unit do not yet have standalone lessons and are not counted as covered. See the [curriculum mapping draft](AP_MAPPING.md), [Chinese–English terminology guide](TERMINOLOGY_ZH_EN.md), and [translation review](TRANSLATION_REVIEW.md) for curriculum references and bilingual review notes.
 
 <details>
 <summary>Development and licensing</summary>

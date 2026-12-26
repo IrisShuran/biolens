@@ -1,0 +1,106 @@
+.osm-grid .osm-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+  padding: 16px 0;
+}
+.osm-grid [data-osm="model"] { display: grid; align-items: center; flex: 1; padding: 12px 20px; background: #0d1b2a; border-block: 1px solid #213d4e; }
+.osm-grid .osm-model { max-height: 430px; }
+.osm-scene-head, .osm-key, .osm-field > span, .osm-answers, .osm-answers label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.osm-scene-head, .osm-field > span { justify-content: space-between; }
+.osm-scene-head { padding: 0 20px; font-size: 14px; color: #a9c9d7; }
+.osm-scene-head strong { color: #ffcf94; font-size: 14px; }
+.osm-model, .osm-plot-grid svg { width: 100%; height: auto; display: block; }
+.osm-membrane { transform: scale(var(--osm-scale)); }
+.osm-flow { animation: osm-current 1.1s linear 3; }
+@keyframes osm-current { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) { .osm-flow { animation: none; } }
+.osm-key { color: #d4e8eb; justify-content: center; font-size: 13px; padding: 0 14px; }
+.osm-key span { display: inline-flex; align-items: center; gap: 8px; }
+.osm-key span::before { content: ""; display: inline-block; }
+.osm-key span:first-child::before { width: 8px; height: 8px; border-radius: 50%; background: #ffcb76; }
+.osm-key span:last-child::before { width: 24px; border-top: 2px dashed #adf8ff; }
+.osm-grid .osm-phases { align-self: center; max-width: calc(100% - 28px); }
+.osm-grid .osm-phases button { flex: 1 1 auto; }
+.osm-grid .osm-phases button[aria-pressed="false"] { color: #d3e7ef; background: #203f51; border-color: #4d687a; }
+.osm-grid .osm-phases button[aria-pressed="true"] { color: #eafff9; background: #1f7a6d; border-color: #3ca08f; }
+.osm-grid .osm-field { display: grid; gap: 6px; }
+.osm-field output { color: #006b60; font-weight: 650; font-variant-numeric: tabular-nums; }
+.osm-grid [hidden] { display: none; }
+.osm-grid .osm-stats { font-variant-numeric: tabular-nums; margin: 0; gap: 7px; }
+.osm-stats > div { padding: 10px 8px; text-align: center; }
+.osm-grid input[type="range"] { min-width: 0; width: 100%; min-height: 28px; margin: 0; }
+.osm-grid .osm-stats strong { font-size: clamp(16px, 1.4vw, 21px); }
+.osm-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  width: fit-content;
+  color: #086c60;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9cbdb6;
+  cursor: pointer;
+}
+.osm-link:disabled { color: #546b6c; text-decoration: none; cursor: auto; }
+.osm-link:not(:disabled):hover { color: #044d46; text-decoration-color: currentColor; }
+.osm-readout { margin-top: 16px; }
+.osm-readout p { margin: 0; }
+.osm-readout details { margin-top: 6px; }
+.osm-readout summary { cursor: pointer; font-weight: 650; padding: 10px 0; }
+.osm-readout details p { line-height: 1.65; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.osm-readout details p + p { margin-top: 6px; }
+.osm-practice { margin-top: clamp(24px, 4vw, 44px); }
+.osm-practice h3 { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; margin: 0 0 10px; }
+.osm-practice p { margin: 10px 0 0; line-height: 1.65; }
+.osm-plot-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, .8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: center;
+  margin: 20px 0;
+}
+.osm-plot-grid table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.osm-plot-grid th, .osm-plot-grid td { border-bottom: 1px solid #d4e3df; padding: 7px 3px; text-align: center; }
+.osm-plot-grid th { font-weight: 570; }
+.osm-plot-grid thead th { font-size: 13px; color: #355957; background: #eef5f3; }
+.osm-plot-grid svg { color: #294f50; }
+.osm-practice input[type="number"] {
+  box-sizing: border-box;
+  padding: 6px;
+  min-height: 44px;
+  width: 84px;
+  max-width: 100%;
+  border: 1px solid #7fa29d;
+  background: #fff;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: #0e3938;
+  text-align: center;
+}
+.osm-practice input[aria-invalid="true"] { border-color: #a6441c; background: #fff4ec; }
+.osm-practice input:disabled { background: #e7efed; border-color: #ceddda; }
+.osm-answers { gap: 12px 18px; }
+.osm-answers label { font-weight: 550; }
+.osm-answers button { width: fit-content; }
+@media (max-width: 760px) {
+  .osm-plot-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .osm-grid .osm-scene { min-height: auto; gap: 10px; }
+  .osm-scene-head, .osm-scene-head strong { font-size: 14px; }
+  .osm-key { font-size: 12px; }
+  .osm-grid .osm-phases button { font-size: 13px; padding-inline: 9px; }
+  .osm-plot-grid table { font-size: 14px; }
+  .osm-practice input[type="number"] { width: 72px; }
+}

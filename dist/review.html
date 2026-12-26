@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f6f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23112132'/%3E%3Cpath d='M12 7C36 18 4 22 28 33M28 7C4 18 36 22 12 33' stroke='%235fe1c2' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <title>AP 生物互动复习 · BioLens</title>
+  <meta name="description" content="用水分子、细胞大小、渗透和钠钾泵模型练习预测、计算与解释。">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="review-water.css">
+  <link rel="stylesheet" href="review-size.css">
+  <link rel="stylesheet" href="review-osmosis.css">
+  <link rel="stylesheet" href="review-pump.css">
+  <link rel="stylesheet" href="site-shell.css?v=20261116a">
+  <link rel="stylesheet" href="visual-system.css?v=1">
+  <link rel="stylesheet" href="layout-system.css?v=2">
+  <link rel="stylesheet" href="site-transition.css?v=3">
+  <link rel="stylesheet" href="glass.css?v=20261208a">
+  <link rel="stylesheet" href="i18n.css">
+  <link rel="stylesheet" href="type-system.css?v=20261208b">
+  <link rel="stylesheet" href="motion.css?v=20261117a">
+  <script src="site-transition.js?v=3"></script>
+  <script src="i18n.js?v=20261205a"></script>
+  <script src="motion.js?v=20261117a" defer></script>
+  <script src="visual-system.js?v=1" defer></script>
+  <script type="module" src="review.js"></script>
+</head>
+<body class="review">
+  <a class="review-skip" href="#lesson">跳到实验</a>
+  <header class="bio-shell">
+    <a class="bio-shell-brand" href="./index.html"><span class="bio-shell-mark">B</span>BioLens<span class="bio-shell-tagline">生物，看得见</span></a>
+    <nav class="bio-shell-actions" aria-label="全站导航">
+      <a href="./index.html">学习首页</a>
+      <a href="curriculum.html">课程地图</a>
+    </nav>
+    <div class="bio-language" role="group" aria-label="选择语言">
+      <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+  <nav class="bio-trail" aria-label="当前位置">
+    <a href="curriculum.html">课程地图</a><span aria-hidden="true">›</span>
+    <a href="#topics">复习专题</a><span aria-hidden="true">›</span>
+    <strong id="currentTopic" aria-current="page"></strong>
+    <a href="#practice" class="bio-trail-next">简答练习 ↓</a>
+  </nav>
+  <main id="lesson" class="review-main" tabindex="-1">
+    <div class="review-heading">
+      <div>
+        <div class="review-kicker" id="unit"></div>
+        <h1 id="question"></h1>
+        <p id="instruction"></p>
+      </div>
+      <span class="review-badge" id="topicCode"></span>
+    </div>
+    <div class="prediction review-panel">
+      <div class="prediction-row">
+        <div><p class="review-kicker">先预测</p><h2 id="prompt"></h2></div>
+        <div class="prediction-options">
+          <div id="choices" role="group" aria-labelledby="prompt"></div>
+          <button type="button" id="observe" hidden>直接观察模型 →</button>
+        </div>
+      </div>
+      <p id="feedback" role="status" hidden></p>
+    </div>
+    <div id="experiment"></div>
+    <noscript>请启用 JavaScript 以操作模型。 Enable JavaScript to use the models.</noscript>
+    <section id="practice" class="review-practice" aria-labelledby="practiceTitle">
+      <div class="review-panel">
+        <p class="review-kicker">简答练习 · 自评</p>
+        <h2 id="practiceTitle"></h2>
+        <p id="task"></p>
+        <label for="response">写下你的解释</label>
+        <textarea id="response" rows="4" placeholder="用观察到的现象或计算结果支持你的判断。"></textarea>
+        <p class="lab-note">作答仅留在当前页面，离开前请自行保存。</p>
+        <details id="check">
+          <summary>对照答题要点</summary>
+          <div id="criteria"></div>
+          <output id="progress" aria-live="polite"></output>
+        </details>
+      </div>
+      <aside class="review-recap review-panel">
+        <p class="review-kicker" id="objective"></p>
+        <h2>考点回顾</h2>
+        <ul id="concepts"></ul>
+      </aside>
+    </section>
+    <nav class="bio-related" aria-label="继续学习">
+      <a id="connection"><span>关联课程</span><strong></strong></a>
+      <a id="next"><span>下一专题</span><strong></strong></a>
+    </nav>
+    <nav aria-labelledby="topicsTitle" id="topics">
+      <h2 id="topicsTitle">复习专题</h2>
+      <div class="review-topics"></div>
+    </nav>
+    <footer>
+      <p><a href="./index.html">返回学习首页</a> · <a href="curriculum.html">查看课程地图</a></p>
+      <p>BioLens · 原创练习与教学示意，非官方 AP 试题。</p>
+    </footer>
+  </main>
+</body>
+</html>

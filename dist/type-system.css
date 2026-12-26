@@ -1,11 +1,46 @@
-/* English display type: Georgia for running text, Sitka Banner for headings.
-   Chinese glyphs are not in these faces, so they fall back to Microsoft YaHei. */
-:root{
-  --type-text:Georgia,"Palatino Linotype","Book Antiqua","Microsoft YaHei","PingFang SC",serif;
-  --type-display:"Sitka Banner","Sitka Text",Georgia,"Microsoft YaHei","PingFang SC",serif;
+@font-face {
+  font-family: "BioLens Sans SC";
+  src: url("assets/fonts/biolens-sans-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
 }
-html,body{font-family:var(--type-text)}
-body{font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --type-cjk: "BioLens Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC";
+  --type-ui: var(--type-cjk), system-ui, sans-serif;
+  --type-text: var(--type-ui);
+  --type-display: var(--type-text);
+  --type-data: "Cascadia Mono", Consolas, "SFMono-Regular", var(--type-cjk), monospace;
+  --type-reading-weight: 450;
+  --type-heading-weight: 650;
+}
+html:lang(en) {
+  --type-text: "Source Serif 4", Georgia, var(--type-cjk), serif;
+  --type-reading-weight: 500;
+}
+html, body {
+  font-family: var(--type-text);
+  font-weight: var(--type-reading-weight);
+}
+body {
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
 h1,h2,h3,h4,h5,h6,
 .brand,.bio-shell-brand,
 .home-hero h1,.intro h1,.heading h1,
@@ -15,14 +50,20 @@ h1,h2,h3,h4,h5,h6,
   font-family:var(--type-display);
   letter-spacing:0;
 }
-h1,h2{font-weight:600}
-h3,h4{font-weight:600}
+h1,h2,h3,h4{font-weight:var(--type-heading-weight)}
 /* Shell and cards set their own sans stack; keep them on the same text face. */
 .bio-shell,.bio-shell-actions a,.bio-shell-actions button,.bio-related,.bio-trail,
 .home-lead,.home-section-heading,.home-demo-track a,.home-module-grid>a{
   font-family:var(--type-text);
 }
+.bio-trail,.bio-shell-tagline,.brand-cn,.size-ends {
+  font-weight: var(--type-reading-weight);
+}
+@media (max-width: 560px) {
+  .bio-trail { flex-wrap: wrap; white-space: normal; gap: 3px 8px; }
+  .bio-trail-next { margin-left: 0 !important; }
+}
 /* Controls inherit the text face instead of the browser default. */
 button,input,select,textarea{font-family:inherit}
-/* Serif numerals sit low by default; keep data readouts on lining figures where supported. */
-output,.passive-count-card strong,.passive-stat-block dd{font-family:"Cascadia Mono",Consolas,"SFMono-Regular",monospace}
+/* Keep simulation readouts aligned while allowing Chinese labels. */
+output,.passive-count-card strong,.passive-stat-block dd{font-family:var(--type-data)}

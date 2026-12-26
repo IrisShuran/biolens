@@ -1,5 +1,5 @@
 /* GLASS-THEME
-   细胞世界之外的三个世界（#dna/#mito/#atp）与三个独立页（membrane/mitosis/passive）共用。
+   细胞世界之外的三个世界（#dna/#mito/#atp）与独立页（membrane/mitosis/passive/review）共用。
    配色沿用 Radix teal/amber 第 2–3 步的浅色（#F3FBF9/#E0F8F3/#FFF7C2/#FEFBE9），
    选项描边用 teal-8 #53B9AB（文档标注 strong border / focus ring）。 */
 
@@ -20,7 +20,8 @@ body:has(#mitoMain:not([hidden])),
 body:has(#atpMain:not([hidden])),
 body:has(.membrane-stage),
 body:has(.mitosis-stage),
-body:has(.passive-model-card){
+body:has(.passive-model-card),
+body.review{
   background:var(--g-grad);
   background-attachment:fixed;
 }
@@ -31,7 +32,8 @@ body:has(.passive-model-card){
     .atp-workspace,.atp-limits,.atp-sources,
     .membrane-detail,.membrane-question,.membrane-limits,
     .mitosis-explain,.mitosis-quiz,
-    #learningWelcome,#passiveGuide,.passive-limits){
+    #learningWelcome,#passiveGuide,.passive-limits,
+    .review-panel,.review .lab-controls,.review .osm-practice){
   background:var(--g-bg);
   -webkit-backdrop-filter:blur(18px) saturate(1.5);
   backdrop-filter:blur(18px) saturate(1.5);

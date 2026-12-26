@@ -1,0 +1,35 @@
+.water-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+.water-mast, .water-legend, .water-row, .water-charges {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.water-mast, .water-legend { padding: 15px 20px; line-height: 1.4; font-size: 14px; }
+.water-mast strong { font-size: 14px; color: #a9c9d7; letter-spacing: 1.6px; }
+.water-mast span { color: #ffdb96; text-align: right; }
+.water-svg { display: block; width: 100%; flex: 1; min-height: 200px; background: #0d1b2a; border-block: 1px solid #213d4e; }
+.water-svg text { text-anchor: middle; dominant-baseline: central; font-family: "Segoe UI", sans-serif; font-weight: 650; }
+.water-charge { font-size: 23px; }
+.hide-charge .water-charge { display: none; }
+.water-legend { justify-content: center; gap: 26px; color: #d6eeef; }
+.water-legend span { display: inline-flex; align-items: center; gap: 10px; }
+.water-legend span::before { content: ""; width: 26px; border-top: 3px solid #d2eae5; }
+.water-legend span:last-child::before { border-top: 3px dashed #ffcf7f; }
+.water-row output { color: var(--teal); font-size: 14px; }
+.water-grid input[type=range] { width: 100%; margin: 0; min-height: 32px; }
+.water-charges { justify-content: start; font-size: 15px; cursor: pointer; min-height: 44px; }
+.water-charges input { margin: 0; width: 18px; height: 18px; flex: none; }
+.water-readout { margin-top: 16px; }
+@media (max-width:600px) {
+  .water-mast, .water-legend { padding: 13px 14px; font-size: 12px; }
+  .water-legend { gap: 12px; flex-wrap: wrap; }
+  .water-legend span { gap: 6px; }
+  .water-legend span::before { width: 18px; }
+  .water-charge { font-size: 26px; }
+}

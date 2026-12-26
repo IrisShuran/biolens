@@ -11,6 +11,7 @@ import {
 const $ = id => document.getElementById(id);
 const STEP_MS = 3600;          // 每一步动画的时长
 const SW = 1000, SH = 520;     // 画面的逻辑坐标系（与画布像素无关）
+const canvasFont = getComputedStyle(document.documentElement).getPropertyValue('--type-ui').trim();
 
 // 画面配色（显示层，不属于内容）
 const C = {
@@ -65,7 +66,7 @@ function isCompare() { return step().id === 'compare'; }
 
 function text(s, x, y, o = {}) {
   const size = stackedCompare ? Math.max(18, o.size || 16) : (o.size || 16) * K;
-  ctx.font = `${o.weight ? o.weight + ' ' : ''}${size}px system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif`;
+  ctx.font = `${o.weight || 500} ${size}px ${canvasFont}`;
   ctx.fillStyle = o.color || C.text;
   ctx.textAlign = o.align || 'left';
   ctx.textBaseline = o.baseline || 'middle';
@@ -835,3 +836,4 @@ function degrade(e) {
 }
 
 BioI18n.subscribe(paint);
+document.fonts.ready.then(paint);

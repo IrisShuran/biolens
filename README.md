@@ -48,7 +48,9 @@ node tools/preview.cjs 4188
 
 BioLens 面向高中生物与部分 AP Biology 主题，使用教学简化模型。粒子数量、运动速度与结构比例用于解释概念，不是实际生理测量；目前尚无正式学习成效实验。它不是完整的 AP 备考课程，也未经 College Board 官方认可。
 
-转录、翻译、渗透、主动运输与细胞周期专题等规划内容尚无独立课程，不计入已覆盖内容。课程依据与双语记录见[课程对照草稿](AP_MAPPING.md)、[中英术语表](TERMINOLOGY_ZH_EN.md)和[翻译校对记录](TRANSLATION_REVIEW.md)。
+首页课程库与课程地图提供四个双语复习实验。打开本地 [水与氢键](http://127.0.0.1:4188/review.html?topic=water&lang=zh)、[细胞大小](http://127.0.0.1:4188/review.html?topic=size&lang=zh)、[渗透与水势](http://127.0.0.1:4188/review.html?topic=osmosis&lang=zh)或[钠钾泵](http://127.0.0.1:4188/review.html?topic=pump&lang=zh)，先预测，再操作模型，最后用简答题核对自己的解释。作答内容仅留在当前页面。渗透练习使用教学示例数据，钠钾泵只表示一种主动运输机制。
+
+转录、翻译、胞吞与胞吐、细胞周期专题等规划内容尚无独立课程，不计入已覆盖内容。课程依据与双语记录见[课程对照草稿](AP_MAPPING.md)、[中英术语表](TERMINOLOGY_ZH_EN.md)和[翻译校对记录](TRANSLATION_REVIEW.md)。
 
 <details>
 <summary>开发方式与许可</summary>

@@ -961,6 +961,8 @@
     }
   }
 
+  const canvasFont = getComputedStyle(document.documentElement).getPropertyValue('--type-ui').trim();
+
   function drawScene() {
     if (!ctx || !state.sim) return;
     resizeCanvas();
@@ -1026,11 +1028,11 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#a9c8d5';
-    ctx.font = '600 14px Inter, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.font = `600 14px ${canvasFont}`;
     ctx.fillText(BioI18n.t('左侧'), leftEdge + leftPanelWidth / 2, 22);
     ctx.fillText(BioI18n.t('右侧'), rightPanelX + rightPanelWidth / 2, 22);
     ctx.fillStyle = '#8ef0df';
-    ctx.font = '700 24px Inter, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.font = `700 24px ${canvasFont}`;
     ctx.fillText(BioI18n.t(String(counts.left)), leftEdge + leftPanelWidth / 2, 50);
     ctx.fillText(BioI18n.t(String(counts.right)), rightPanelX + rightPanelWidth / 2, 50);
 
@@ -1040,7 +1042,7 @@
     ctx.strokeStyle = 'rgba(122, 181, 172, 0.45)';
     ctx.stroke();
     ctx.fillStyle = '#bcd9d4';
-    ctx.font = '600 14px Inter, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.font = `600 14px ${canvasFont}`;
     ctx.fillText(BioI18n.t('细胞膜'), mid, 28);
 
     drawMembrane(ctx, mid, membraneHalf, top - 10, bottom + 4);
@@ -1049,7 +1051,7 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#89a6b4';
-    ctx.font = '12px Inter, "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.font = `500 12px ${canvasFont}`;
     ctx.fillText(BioI18n.t('点 = 相对浓度 · 非真实比例'), mid, height - 11);
     ctx.restore();
   }
@@ -1367,4 +1369,5 @@
   BioI18n.subscribe(drawScene);
   exposeDebugApi();
   initialize();
+  document.fonts.ready.then(drawScene);
 })();

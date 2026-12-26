@@ -3,7 +3,7 @@
   const lessons = [
     { id: 'cellMain', load: () => import('./cell.js'), init: 'initCell', status: 'cellLoading' },
     { id: 'mitoMain', load: () => import('./mito.js'), init: 'initMito', status: 'mitoLoading' },
-    { id: 'atpMain', load: () => import('./atp.js'), init: 'initAtp', status: 'atpLoading' }
+    { id: 'atpMain', load: () => import('./atp.js?v=20261208b'), init: 'initAtp', status: 'atpLoading' }
   ];
   const started = new Map();
   function loadVisibleLesson() {

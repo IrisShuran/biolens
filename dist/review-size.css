@@ -1,0 +1,102 @@
+.size-lab .size-scene {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(248px, 1fr) auto;
+  padding: 0;
+  gap: 0;
+  min-width: 0;
+}
+.size-top, .size-foot, .size-range > span, .size-ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.size-top, .size-foot, .size-ends, .size-range output, .size-stats {
+  font-variant-numeric: tabular-nums;
+}
+.size-top { padding: 15px 20px; font-size: 14px; line-height: 1.4; }
+.size-top strong { color: #a9c9d7; font-weight: 650; letter-spacing: 1px; }
+.size-top span { color: #ffdb9a; text-align: right; }
+.size-view {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  contain: size;
+  touch-action: none;
+  cursor: grab;
+  background: #0d1b2a;
+  border-block: 1px solid #213d4e;
+}
+.size-view:active { cursor: grabbing; }
+.size-view:focus-visible, .size-foot button:focus-visible {
+  outline: 2px solid #91ecd6;
+  outline-offset: 2px;
+}
+.size-foot {
+  padding: 12px 20px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #bbd9dd;
+  text-align: center;
+}
+.size-scale {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #e2f7f5;
+  flex: none;
+}
+.size-scale i {
+  height: 6px;
+  border: solid #d9f6f1;
+  border-width: 0 1.5px 1.5px;
+}
+.size-foot button {
+  flex: none;
+  padding: 8px 12px;
+  background: transparent;
+  color: #e2f7f5;
+  border: 1px solid #80b4bd77;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+.size-foot button:hover { background: #ffffff13; }
+.size-controls { min-width: 0; }
+.size-range { display: grid; gap: 5px; }
+.size-range output { color: #0e7165; white-space: nowrap; font-weight: 700; }
+.size-range input[type="range"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  accent-color: #087869;
+  cursor: pointer;
+}
+.size-ends { color: #516c75; font-weight: 400; font-size: 12px; }
+.size-stats > div, .size-stats strong { min-width: 0; }
+.size-stats strong { overflow-wrap: anywhere; }
+.size-stats small, .size-readout small {
+  display: block;
+  margin-top: 5px;
+  color: #46676b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.size-readout strong { display: block; margin-bottom: 4px; }
+@media (max-width: 600px) {
+  .size-lab .size-scene {
+    grid-template-rows: auto minmax(210px, 1fr) auto;
+  }
+  .size-top, .size-foot { padding-inline: 14px; }
+  .size-foot { font-size: 11px; }
+  .size-foot button { padding: 9px 10px; }
+  .size-top { font-size: 13px; }
+  .size-stats small { font-size: 12px; }
+}

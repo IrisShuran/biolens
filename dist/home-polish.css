@@ -43,7 +43,7 @@ body:has(#homeMain) .bio-language button:focus-visible{outline-color:#b38c4b;out
 
 .home-main{
   --ink:#e6eff1;--muted:#adbec5;--line:#2a424d;--green:#67cbb1;--gold:#d9b879;--bio-raise:translateY(-3px);
-  position:relative;padding:0 0 24px;color:var(--ink);font-family:"Segoe UI Variable Text","Segoe UI",Inter,"Microsoft YaHei","PingFang SC",sans-serif;
+  position:relative;padding:0 0 24px;color:var(--ink);font-family:var(--type-text);
   background:radial-gradient(ellipse at 81% 8%,rgba(41,91,93,.38),transparent 40%),linear-gradient(180deg,#0b1926 0%,#102735 58%,#0c1d2a 100%)
 }
 .home-main section,.home-footer{width:min(1160px,90%);margin-inline:auto}
@@ -65,8 +65,8 @@ body:has(#homeMain) .bio-language button:focus-visible{outline-color:#b38c4b;out
 .home-hero-copy .home-kicker{display:flex;align-items:center;gap:11px;color:#91d7c4;font-size:11px;letter-spacing:.2em}
 .home-hero-copy .home-kicker::before{content:"";width:25px;height:1px;background:#d4ad62}
 .home-hero-copy h1{
-  max-width:13ch;margin:22px 0 21px;color:#edf4f5;font-family:"Sitka Banner","Iowan Old Style",Georgia,"Microsoft YaHei","PingFang SC",serif;
-  font-size:clamp(45px,5.35vw,72px);font-weight:600;line-height:1.12;letter-spacing:-.035em;text-wrap:balance
+  max-width:13ch;margin:22px 0 21px;color:#edf4f5;font-family:var(--type-display);
+  font-size:clamp(45px,5.35vw,72px);font-weight:var(--type-heading-weight);line-height:1.12;letter-spacing:-.035em;text-wrap:balance
 }
 .home-hero-copy h1 span{margin-top:5px;color:#91d7c4}
 #homeTitle{max-width:none;text-wrap:initial}
@@ -103,7 +103,7 @@ html[lang="en"] #homeTitle .home-title-line{white-space:normal;word-break:normal
 .home-routes{padding-block:clamp(44px,5vw,64px);border-top:1px solid rgba(98,137,150,.3);scroll-margin-top:92px}
 .home-section-heading{align-items:end;margin-bottom:30px}
 .home-section-heading .home-kicker{color:#93d6c4;font-size:10px;letter-spacing:.18em}
-.home-section-heading h2{margin-top:9px;color:#e4eef0;font-family:"Sitka Banner","Iowan Old Style",Georgia,"Microsoft YaHei","PingFang SC",serif;font-size:clamp(30px,3.25vw,43px);font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.home-section-heading h2{margin-top:9px;color:#e4eef0;font-family:var(--type-display);font-size:clamp(30px,3.25vw,43px);font-weight:var(--type-heading-weight);line-height:1.2;letter-spacing:-.025em}
 .home-section-heading>a{color:#aadcca;font-size:12px;text-decoration-thickness:1px;text-underline-offset:5px}
 .home-route-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .home-route-card{
@@ -113,8 +113,8 @@ html[lang="en"] #homeTitle .home-title-line{white-space:normal;word-break:normal
 .home-route-card::before{display:none}
 .home-route-card::after{background:radial-gradient(340px circle at var(--bio-pointer-x,50%) var(--bio-pointer-y,50%),rgba(109,218,186,.12),transparent 68%)}
 .home-route-card>span{display:inline-flex;padding:6px 9px;border:1px solid #395f61;border-radius:999px;background:#1b3c45;color:#a2dbc9;font-size:10px;font-weight:700;letter-spacing:.11em}
-.home-route-card h3{margin:17px 0 10px;color:#e2eef0;font-family:"Sitka Banner","Iowan Old Style",Georgia,"Microsoft YaHei","PingFang SC",serif;font-size:23px;font-weight:600;line-height:1.32;letter-spacing:-.02em;text-wrap:balance}
-.home-route-card .route-summary{margin:0 0 11px;color:#afc4ca;font-size:12px;line-height:1.65}
+.home-route-card h3{margin:17px 0 10px;color:#e2eef0;font-family:var(--type-display);font-size:23px;font-weight:var(--type-heading-weight);line-height:1.32;letter-spacing:-.02em;text-wrap:balance}
+.home-route-card .route-summary{margin:0 0 11px;color:#afc4ca;font-size:14px;line-height:1.65}
 .home-route-card:hover{border-color:#6baf9e;background:#183747;box-shadow:0 16px 34px rgba(0,0,0,.24)}
 .home-route-card:focus-within{border-color:#5b9c87;box-shadow:0 0 0 3px rgba(49,139,120,.14)}
 .home-route-card em{display:inline-flex;padding:5px 8px;border:1px dashed #756d50;border-radius:6px;background:#303a37;color:#e1c795;font-size:11px}
@@ -373,7 +373,7 @@ html[lang="en"] #homeTitle .home-title-line{white-space:normal;word-break:normal
 .home-library .home-module-grid>a,.home-library .home-module-grid>div{min-width:0;min-height:152px;padding:22px 20px;border:1px solid #345360;border-radius:14px;background:rgba(19,43,58,.9);color:#e2eef0;transition:transform .24s var(--m-ease),opacity .24s}
 .home-library .home-module-grid span{max-width:100%;font-size:10px;font-weight:600;line-height:1.5;font-family:inherit;letter-spacing:.04em;border-radius:5px;color:#a2dbc9;border-color:#395f61}
 .home-library .home-module-grid strong{margin:21px 0 7px;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
-.home-library .home-module-grid small{font-size:12px;line-height:1.6;color:#afc4ca}
+.home-library .home-module-grid small{font-size:13px;line-height:1.6;color:#afc4ca}
 .home-library .home-module-grid>a:hover{transform:translateY(-3px);border-color:#6baf9e;background:#183747}
 .home-library .home-module-grid .is-featured{border-color:#9a865f;background:#203d3d}
 .home-library .home-module-grid .is-featured span{color:#e1c795;border-color:#8f805d}
